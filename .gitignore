@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+database/*.db
+database/*.db-wal
+database/*.db-shm
+android/.gradle/
+android/app/build/
+android/local.properties

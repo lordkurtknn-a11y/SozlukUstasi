@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#141824" />
+  <title>SÖZLÜK USTASI – Mobil</title>
+  <style>
+    :root {
+      --bg: #141824;
+      --bg-sec: #1c2233;
+      --card: #232b40;
+      --surface: #181d2b;
+      --accent: #e94560;
+      --accent-hover: #ff657f;
+      --sec-accent: #4f8cff;
+      --text: #eef2f7;
+      --text-sec: #9aa6bd;
+      --success: #2fb36d;
+      --success-bg: #163326;
+      --error: #e5484d;
+      --error-bg: #361a1e;
+      --warning: #f59e0b;
+      --border: #2d3752;
+      --badge-bg: #1e3254;
+      --badge-fg: #8ab4f8;
+    }
+    body.light {
+      --bg: #f3f6fb;
+      --bg-sec: #ffffff;
+      --card: #ffffff;
+      --surface: #e9eef7;
+      --accent: #2b59c3;
+      --accent-hover: #3d6ee0;
+      --sec-accent: #0f766e;
+      --text: #182032;
+      --text-sec: #5c6880;
+      --success: #1f8f52;
+      --success-bg: #e4f5ec;
+      --error: #cc2f35;
+      --error-bg: #fdeaea;
+      --warning: #d97706;
+      --border: #d4dce9;
+      --badge-bg: #e6eefc;
+      --badge-fg: #2b59c3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 680px;
+      padding: 16px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hidden { display: none !important; }
+    .header {
+      text-align: center;
+      padding: 8px 4px 4px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--bg-sec);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--error); color: #fff; border-color: var(--error); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 420px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu-card:active { border-color: var(--accent); transform: scale(0.98); }
+    .menu-card .ico { font-size: 26px; }
+    .menu-card .ttl { font-size: 15px; font-weight: 700; }
+    .menu-card .dsc { font-size: 12px; color: var(--text-sec); line-height: 1.35; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .word-box {
+      text-align: center;
+      padding: 22px 14px;
+    }
+    .word-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sec-accent);
+      margin-bottom: 10px;
+    }
+    .word-main {
+      font-size: 26px;
+      font-weight: 800;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+    .word-meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-wrap {
+      flex: 1;
+      height: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--success);
+      transition: width 0.25s linear, background-color 0.25s ease;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn .pfx {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 14px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .opt-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .opt-btn.correct .pfx { background: rgba(255,255,255,0.25); color: #fff; }
+    .opt-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; }
+    .opt-btn.wrong .pfx { background: rgba(255,255,255,0.25); color: #fff; }
+    .opt-btn.faded { opacity: 0.42; }
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .actions-row .btn { flex: 1; min-width: 90px; padding: 10px 8px; font-size: 13px; }
+    .feedback {
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .stat-box .lbl { font-size: 11px; color: var(--text-sec); margin-top: 2px; }
+    .list-item {
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+    .list-item.ok { background: var(--success-bg); border-color: var(--success); }
+    .list-item.err { background: var(--error-bg); border-color: var(--error); }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th { color: var(--text-sec); }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card);
+      border: 2px solid var(--warning);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      max-width: 92%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+  <div class="app">
+    <!-- HOME -->
+    <section id="page-home">
+      <div class="header">
+        <h1>📚 SÖZLÜK USTASI</h1>
+        <p>TDK Kaynaklı Mobil Türkçe Kelime Bilgi Yarışması</p>
+      </div>
+      <div class="grid-2" id="home-cards"></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-sec);margin-top:4px;">
+        <span id="home-word-count"></span>
+        <span class="badge">Çevrimdışı Mobil</span>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="page-setup" class="hidden">
+      <div class="topbar">
+        <button class="btn" onclick="showPage('home')">← Ana Menü</button>
+      </div>
+      <div class="header">
+        <h1 id="setup-title" style="font-size:22px;"></h1>
+        <p id="setup-desc"></p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px;">Soru Sayısını Seçin</div>
+        <div class="grid-2" id="count-buttons"></div>
+        <div id="setup-avail" style="margin-top:12px;font-size:12px;color:var(--text-sec);"></div>
+      </div>
+      <button id="btn-start-quiz" class="btn btn-success" style="width:100%;padding:14px;font-size:16px;" disabled onclick="startSelectedQuiz()">▶ Yarışmayı Başlat</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="page-quiz" class="hidden">
+      <div class="topbar">
+        <span id="quiz-mode-badge" class="badge"></span>
+        <span id="quiz-progress" style="font-weight:700;"></span>
+        <span id="quiz-score" style="font-weight:700;color:var(--warning);"></span>
+        <span id="quiz-streak" style="font-weight:700;color:var(--accent);"></span>
+        <button class="btn" style="padding:6px 10px;" onclick="quitQuiz()">✕</button>
+      </div>
+      <div class="card word-box">
+        <div id="quiz-hint-text" class="word-hint"></div>
+        <div id="quiz-prompt" class="word-main"></div>
+        <div id="quiz-meta" class="word-meta"></div>
+      </div>
+      <div class="timer-row">
+        <div class="progress-wrap"><div id="timer-fill" class="progress-fill"></div></div>
+        <span id="timer-label" style="min-width:44px;text-align:right;font-weight:800;">10 sn</span>
+      </div>
+      <div id="quiz-options" class="options"></div>
+      <div id="quiz-feedback" class="feedback"></div>
+      <div class="actions-row">
+        <button class="btn" onclick="speakCurrent()">🔊 Dinle</button>
+        <button id="btn-joker-50" class="btn" onclick="useJoker50()">💡 %50 Ele</button>
+        <button id="btn-joker-hint" class="btn" onclick="useJokerHint()">🔍 İpucu</button>
+        <button id="btn-skip" class="btn" onclick="skipQuestion()">⏭ Boş</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="page-result" class="hidden">
+      <div class="header">
+        <h1 id="res-title" style="font-size:21px;"></h1>
+        <p id="res-meta"></p>
+      </div>
+      <div class="stat-grid" id="res-cards"></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-res-ok" onclick="switchResTab('ok')">✅ Doğrular</button>
+        <button class="tab-btn" id="tab-res-err" onclick="switchResTab('err')">❌ Yanlış / Boş</button>
+      </div>
+      <div id="res-list-ok" class="card" style="max-height:280px;overflow:auto;"></div>
+      <div id="res-list-err" class="card hidden" style="max-height:280px;overflow:auto;"></div>
+      <div class="actions-row">
+        <button class="btn btn-success" onclick="replayQuiz()">🔄 Tekrar Oyna</button>
+        <button class="btn" onclick="showPage('home')">🏠 Ana Menü</button>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section id="page-learning" class="hidden">
+      <div class="topbar">
+        <button class="btn" onclick="showPage('home')">← Ana Menü</button>
+        <span style="font-weight:800;font-size:17px;">📖 Öğrenme Modu</span>
+        <span id="learn-counter" class="badge"></span>
+      </div>
+      <div class="card">
+        <div id="learn-word" style="font-size:26px;font-weight:800;word-break:break-word;"></div>
+        <div id="learn-meta" style="margin:6px 0 12px;font-size:12px;color:var(--text-sec);"></div>
+        <div style="font-size:12px;font-weight:700;color:var(--sec-accent);">TDK Sözlük Anlamı</div>
+        <div id="learn-meaning" style="font-size:16px;margin:4px 0 12px;line-height:1.45;"></div>
+        <div id="learn-example-wrap" style="background:var(--surface);padding:10px;border-radius:8px;font-size:13px;font-style:italic;"></div>
+      </div>
+      <div class="actions-row">
+        <button class="btn" id="btn-learn-prev" onclick="prevLearn()">◀ Önceki</button>
+        <button class="btn" onclick="speakLearn()">🔊 Dinle</button>
+        <button class="btn" onclick="shuffleLearn()">🔀 Karıştır</button>
+        <button class="btn" id="btn-learn-next" onclick="nextLearn()">Sonraki ▶</button>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="page-stats" class="hidden">
+      <div class="topbar">
+        <button class="btn" onclick="showPage('home')">← Ana Menü</button>
+        <span style="font-weight:800;font-size:17px;">📊 İstatistikler</span>
+        <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="resetAllStats()">🗑️ Sıfırla</button>
+      </div>
+      <div class="stat-grid" id="stats-summary"></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="st-tab-chart" onclick="switchStatsTab('chart')">📈 Modlar</button>
+        <button class="tab-btn" id="st-tab-hist" onclick="switchStatsTab('hist')">📜 Geçmiş</button>
+        <button class="tab-btn" id="st-tab-lead" onclick="switchStatsTab('lead')">🏆 Liderlik</button>
+      </div>
+      <div id="st-panel-chart" class="card"></div>
+      <div id="st-panel-hist" class="card hidden" style="overflow:auto;"></div>
+      <div id="st-panel-lead" class="card hidden" style="overflow:auto;"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="page-ach" class="hidden">
+      <div class="topbar">
+        <button class="btn" onclick="showPage('home')">← Ana Menü</button>
+        <span style="font-weight:800;font-size:17px;">🏆 Başarılar</span>
+        <span id="ach-count" class="badge"></span>
+      </div>
+      <div id="ach-list" class="grid-2"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="page-settings" class="hidden">
+      <div class="topbar">
+        <button class="btn" onclick="showPage('home')">← Ana Menü</button>
+        <span style="font-weight:800;font-size:17px;">⚙️ Ayarlar</span>
+        <span></span>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px;">Tema</div>
+        <div class="actions-row">
+          <button class="btn" id="btn-theme-dark" onclick="setTheme('dark')">🌙 Koyu Tema</button>
+          <button class="btn" id="btn-theme-light" onclick="setTheme('light')">☀️ Açık Tema</button>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="font-weight:700;display:block;margin-bottom:4px;">Oyuncu Adı (Liderlik Tablosu)</label>
+          <input type="text" id="set-player" maxlength="32" onchange="saveSettingsFromUI()" />
+        </div>
+        <div>
+          <label style="font-weight:700;display:block;margin-bottom:4px;">Soru Süresi (Saniye: 5–30)</label>
+          <input type="number" id="set-time" min="5" max="30" onchange="saveSettingsFromUI()" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:600;">
+          <input type="checkbox" id="set-sound" onchange="saveSettingsFromUI()" />
+          Ses Efektlerini Etkinleştir
+        </label>
+      </div>
+      <div class="card" style="font-size:13px;color:var(--text-sec);line-height:1.5;">
+        <strong style="color:var(--text);">SÖZLÜK USTASI Mobil</strong><br/>
+        Türk Dili ve Edebiyatı dersi için hazırlanmış çevrimdışı mobil web sürümüdür. Tüm veriler cihazınızda tarayıcı hafızasında güvenle saklanır.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DATA = {"words": [{"word": "müteşekkir", "meaning": "Yapılan bir iyiliğe karşı gönül borcu duyan, minnettar", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütemadiyen", "meaning": "Ara vermeden, sürekli olarak, durmaksızın", "origin": "Arapça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvaffakiyet", "meaning": "Bir işte başarıya ulaşma durumu, başarı", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müktesebat", "meaning": "Öğrenim ve deneyim yoluyla edinilmiş bilgi birikimi", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihza", "meaning": "Gizli veya ince alay, alaya alma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstesna", "meaning": "Kural dışı, benzerlerinden üstün, ayrıcalıklı, seçkin", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşekkül", "meaning": "Biçimlenme, oluşma, kurulma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteakip", "meaning": "Arkasından gelen, hemen ardından, sonra", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütereddit", "meaning": "Karar veremeyen, duraksayan, ikircikli", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkülpesent", "meaning": "Güç beğenen, her şeye kusur bulan, titiz", "origin": "Arapça/Farsça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehassis", "meaning": "Bir olay veya sözden duygulanmış, duygulu, etkilenmiş", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihkak", "meaning": "Hak etme, hak kazanma; hak edilen pay", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütefekkir", "meaning": "Derin ve sistematik düşünen kimse, düşünür", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecanis", "meaning": "Aynı cinsten olan, her yanı aynı özelliği taşıyan, bağdaşık", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşebbis", "meaning": "Bir işe girişen, atılımcı, girişimci", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşahede", "meaning": "Bir olayı veya nesneyi dikkatle inceleme, gözlem", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstahsil", "meaning": "Tarım veya sanayi alanında ürün yetiştiren, üretici", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihsal", "meaning": "Üretme, elde etme, ortaya çıkarma, üretim", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehassıs", "meaning": "Bir bilim veya sanat dalında uzmanlaşmış kimse, uzman", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müktesep", "meaning": "Çaba ve emekle elde edilmiş, kazanılmış", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşrifat", "meaning": "Resmî törenlerde ve toplantılarda uygulanan protokol kuralları", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikrah", "meaning": "Tiksinme, iğrenme, nefret duyma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstear", "meaning": "Gerçek adın yerine kullanılan takma ad, iğreti ad", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütemmim", "meaning": "Bir şeyi tamamlayan, bütünleyen parça veya nitelik", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütebessim", "meaning": "Hafifçe gülümseyen, güleç yüzlü", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihdam", "meaning": "Bir kimseyi bir görev veya işte çalıştırma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mücerret", "meaning": "Duyu organlarıyla algılanamayan, soyut; tek, yalnız", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşterek", "meaning": "Ortaklaşa yapılan, ortak, el birliğiyle olan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstakil", "meaning": "Başka bir şeye bağlı olmayan, bağımsız, ayrı", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstakbel", "meaning": "Gelecek, ilerideki, ileride olması beklenen", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşahhas", "meaning": "Duyularla algılanabilen, elle tutulur, somut", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşevveş", "meaning": "Karmaşık, dağınık, düzensiz, karışık", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütebaki", "meaning": "Geriye kalan, artan, kalan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteaddit", "meaning": "Birden çok, birçok, pek çok kez", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mübalağa", "meaning": "Bir şeyi olduğundan çok büyük veya çok küçük gösterme, abartma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkül", "meaning": "Çözümü güç olan, zor, çetin", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstakim", "meaning": "Doğru, dürüst, eğriliği olmayan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehammil", "meaning": "Dayanıklı, katlanabilen, tahammüllü", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecelli", "meaning": "Ortaya çıkan, beliren, görünen", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteferrik", "meaning": "Dağınık, ayrı ayrı, çeşitli küçük işlere ilişkin", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikamet", "meaning": "Doğrultu, yön; doğruluk", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikrarlı", "meaning": "Kararlılığını ve düzenini sürekli koruyan, değişken olmayan", "origin": "Arapça/Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstahkem", "meaning": "Sağlamlaştırılmış, tahkim edilmiş, kolay alınamayan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşfik", "meaning": "Şefkatli, sevecen, acıyan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihbarat", "meaning": "Yeni edinilen bilgiler, haber alma ve toplama çalışması", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikbal", "meaning": "Gelecek zaman, gelecek; birini karşılamaya çıkma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvazene", "meaning": "İki veya daha çok şey arasında kurulan eşitlik ve uyum, denge", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvaffak", "meaning": "Başarıya ulaşmış, başarmış, başarılı", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tevekkül", "meaning": "Gereken çabayı gösterdikten sonra sonucu Tanrı'ya bırakma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşebbüs", "meaning": "Bir işe başlama, girişim", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tefekkür", "meaning": "Derin düşünme, bir konu üzerinde uzun uzun kafa yorma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teferruat", "meaning": "Bir bütünün ikincil önemdeki ayrıntıları, detaylar", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşhis", "meaning": "Hastalık veya sorunu belirtilerden yola çıkarak tanıma, tanı", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşrih", "meaning": "Bir metni veya yapıyı en ince ayrıntısına kadar çözümleme; anatomi", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşrif", "meaning": "Bir yeri ziyaret ederek onurlandırma, şereflendirme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tahayyül", "meaning": "Hayal etme, zihinde canlandırma, imgeleme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tahakkuk", "meaning": "Gerçekleşme, yerine gelme, doğruluk kazanma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tahammül", "meaning": "Zor veya üzücü durumlara katlanma gücü, dayanma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tasavvur", "meaning": "Zihinde canlandırma, göz önüne getirme, tasarım", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tefrik", "meaning": "Ayırma, ayırt etme, seçme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tahayyür", "meaning": "Hayran kalma, şaşakalma, şaşkınlık", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikşaf", "meaning": "Keşfetmeye, ortaya çıkarmaya çalışma, araştırma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihare", "meaning": "Bir işin hayırlı olup olmadığını anlamak için niyetlenip uykuya yatma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihbar", "meaning": "Haber alma, bilgi edinme, öğrenme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihraç", "meaning": "Çıkarma, anlam çıkarma, sonuç elde etme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihlak", "meaning": "Tüketme, kullanıp bitirme, tüketim", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihfaf", "meaning": "Küçümseme, hafife alma, önemsememe", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikrar", "meaning": "Aynı karar ve düzen içinde sürme, kararlılık, denge", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikraz", "meaning": "Faizle veya belirli koşullarla borç alma, ödünç alma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istiklal", "meaning": "Başka bir devlete veya güce bağlı olmama, bağımsızlık", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istintak", "meaning": "Sorguya çekme, sorgulama", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istinsah", "meaning": "Bir yazıyı veya kitabı el ile kopya etme, çoğaltma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istinbat", "meaning": "Gizli veya kapalı bir anlamı akıl yürüterek çıkarma", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istisna", "meaning": "Genel kuralın dışında kalan durum, kural dışılık", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istişare", "meaning": "Bir konuda doğru karara varmak için başkalarına danışma, görüş alışverişi", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istişrak", "meaning": "Doğu dillerini, kültürünü ve edebiyatını inceleme, şarkiyatçılık", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihsan", "meaning": "Güzel bulma, beğenme, takdir etme", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müştemilat", "meaning": "Bir ana yapının eklentileri, ek yapılar", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehakkim", "meaning": "Zorba, baskıcı, başkalarına hükmetmeye çalışan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecessis", "meaning": "Meraklı, gizli şeyleri araştırıp öğrenmeye düşkün", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşevveşlik", "meaning": "Karmaşık, dağınık ve düzensiz olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkülpesentlik", "meaning": "Güç beğenme, aşırı titizlik gösterme durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstahkemlik", "meaning": "Sağlamlaştırılmış, savunmaya elverişli olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvazenesizlik", "meaning": "Dengesizlik, ölçüsüzlük, uyumsuzluk durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteferriklik", "meaning": "Dağınık ve ayrı ayrı olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteakiben", "meaning": "Hemen ardından, arkasından, sonra", "origin": "Arapça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecanislik", "meaning": "Aynı cinsten ve bağdaşık olma durumu, türdeşlik", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşahhaslaşmak", "meaning": "Soyut olmaktan çıkıp somut duruma gelmek, somutlaşmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşekkirlik", "meaning": "Minnettarlık, gönül borcu duyma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstesnalık", "meaning": "Ayrıcalıklı, seçkin ve kural dışı olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşebbislik", "meaning": "Girişimcilik, yeni işlere atılma niteliği", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvaffakiyetsizlik", "meaning": "Başarısızlık, amaçlanan sonuca ulaşamama durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetizma", "meaning": "Elektrik akımı ile manyetik alan arasındaki etkileşimi inceleyen fizik dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "antropomorfizm", "meaning": "İnsan dışındaki varlıklara veya kavramlara insansı nitelikler yükleme, insanbiçimcilik", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dezenformasyon", "meaning": "Kamuoyunu yanıltmak amacıyla kasıtlı olarak yayılan yanlış veya çarpıtılmış bilgi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "konjonktürel", "meaning": "İçinde bulunulan dönemin siyasal veya ekonomik koşullarına bağlı olan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "senkronizasyon", "meaning": "Birden fazla olay veya işlemin eş zamanlı olarak uyumlu çalışması, eşzamanlama", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikofizyolojik", "meaning": "Ruhsal süreçlerle bedensel işlevler arasındaki ilişkiyi konu alan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "transandantal", "meaning": "Deney üstü, duyu dünyasını aşan, aşkın", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "otobiyografik", "meaning": "Kişinin kendi yaşam öyküsünü konu alan veya yansıtan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "metamorfoz", "meaning": "Bir canlının veya yapının köklü biçim ve nitelik değişikliği geçirmesi, başkalaşım", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fonksiyonellik", "meaning": "İşlevsellik, amaca uygun ve verimli çalışma niteliği", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "terminoloji", "meaning": "Belirli bir bilim, sanat veya meslek dalına özgü terimler bütünü, terimbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "arkeoloji", "meaning": "Eski uygarlıkların kalıntılarını kazı ve incelemelerle araştıran bilim, kazıbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "paleontoloji", "meaning": "Fosil kalıntılarına dayanarak eski jeolojik çağların canlılarını inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "etnomüzikoloji", "meaning": "Farklı toplumların müzik kültürlerini antropolojik açıdan inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "filoloji", "meaning": "Dilleri ve yazılı edebî metinleri tarihsel ve karşılaştırmalı olarak inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "morfoloji", "meaning": "Sözcüklerin yapısını veya canlıların dış biçimini inceleyen bilim, biçimbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fonetik", "meaning": "Konuşma seslerinin fiziksel ve fizyolojik özelliklerini inceleyen dilbilim dalı, sesbilgisi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fonoloji", "meaning": "Bir dildeki seslerin anlam ayırt edici işlevlerini ve dizgesini inceleyen bilim, sesbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "semantik", "meaning": "Sözcüklerin, cümlelerin ve göstergelerin anlamını inceleyen dilbilim dalı, anlambilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "hermenötik", "meaning": "Yazılı metinleri ve tarihsel ifadeleri yorumlama kuramı ve yöntemi, yorumbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "epistemoloji", "meaning": "Bilginin doğasını, kaynağını, sınırlarını ve doğruluğunu inceleyen felsefe dalı, bilgi kuramı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ontoloji", "meaning": "Varlığın temel yapısını ve ilkelerini inceleyen felsefe dalı, varlıkbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fenomenoloji", "meaning": "Olayların ve bilincin doğrudan deneyimini betimlemeyi amaçlayan felsefe akımı, görüngübilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "metodoloji", "meaning": "Bilimsel araştırmalarda izlenen yöntemleri inceleyen ve belirleyen disiplin, yöntembilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "antropoloji", "meaning": "İnsanın biyolojik, kültürel ve toplumsal gelişimini inceleyen bilim, insanbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sosyoloji", "meaning": "Toplumların yapısını, kurumlarını ve toplumsal ilişkileri inceleyen bilim, toplumbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikoloji", "meaning": "İnsan ve hayvan davranışları ile zihinsel süreçleri inceleyen bilim, ruhbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nörofizyoloji", "meaning": "Sinir sisteminin işleyiş mekanizmalarını inceleyen fizyoloji dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nöropsikoloji", "meaning": "Beyin yapısı ile bilişsel ve davranışsal işlevler arasındaki ilişkiyi inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "farmakoloji", "meaning": "İlaçların canlı organizmalar üzerindeki etkilerini inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mikrobiyoloji", "meaning": "Gözle görülmeyen mikroorganizmaların yapısını ve yaşamını inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "biyokimya", "meaning": "Canlı organizmalardaki kimyasal maddeleri ve tepkimeleri inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "jeomorfoloji", "meaning": "Yerkabuğunun yüzey şekillerini ve bunların oluşum süreçlerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "klimatoloji", "meaning": "Yeryüzündeki iklim tiplerini, dağılışlarını ve değişimlerini inceleyen bilim, iklimbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "meteoroloji", "meaning": "Atmosfer olaylarını ve hava durumunu inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "hidroloji", "meaning": "Yerküredeki suların dağılımını, dolaşımını ve özelliklerini inceleyen bilim, subilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "oşinografi", "meaning": "Deniz ve okyanusların fiziksel, kimyasal ve biyolojik özelliklerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "astronomi", "meaning": "Gök cisimlerinin hareketlerini, yapılarını ve evrimini inceleyen gökbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "astrofizik", "meaning": "Gök cisimlerinin fiziksel ve kimyasal özelliklerini fizik yasalarıyla açıklayan bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kozmoloji", "meaning": "Evrenin bütününü, kökenini, yapısını ve geleceğini inceleyen bilim, evrenbilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kristalografi", "meaning": "Kristallerin geometrik yapısını ve atom dizilimini inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "spektroskopi", "meaning": "Maddelerin ışık veya elektromanyetik ışınımla etkileşimini tayf analiziyle inceleyen yöntem", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektrokimya", "meaning": "Elektrik enerjisi ile kimyasal tepkimeler arasındaki ilişkiyi inceleyen kimya dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "termodinamik", "meaning": "Isı, iş, sıcaklık ve enerji dönüşümleri arasındaki ilişkileri inceleyen fizik dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "aerodinamik", "meaning": "Havanın ve gazların hareket hâlindeki cisimlere uyguladığı kuvvetleri inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "hidrodinamik", "meaning": "Akışkanların hareketini ve bu hareket sırasında oluşan kuvvetleri inceleyen fizik dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nanoteknoloji", "meaning": "Maddenin atom ve molekül ölçeğinde işlenmesiyle yeni yapılar üretme teknolojisi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "biyoteknoloji", "meaning": "Canlı organizma veya bileşenlerinden yararlanarak ürün geliştirme teknolojisi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mikroelektronik", "meaning": "Çok küçük boyutlu yarı iletken devre elemanlarının tasarım ve üretimini konu alan alan", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "optoelektronik", "meaning": "Işık ile elektrik sinyallerini birbirine dönüştüren aygıtları inceleyen teknoloji dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "telekomünikasyon", "meaning": "Bilgi, ses veya görüntünün kablolu ya da kablosuz olarak uzak mesafelere iletilmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "konfigürasyon", "meaning": "Bir sistemin veya aygıtın parçalarının belirli bir düzene göre yapılandırılması", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "koordinasyon", "meaning": "Farklı birim veya çalışmaların ortak amaç doğrultusunda uyumlu biçimde yürütülmesi, eşgüdüm", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "organizasyon", "meaning": "Belirli bir amacı gerçekleştirmek üzere oluşturulan düzenli yapı, örgütlenme", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "değerlendirme", "meaning": "Bir durumun, eserin veya çalışmanın nitelik ve değerini belirleme işi", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "standardizasyon", "meaning": "Ürün veya süreçlerin belirli ortak ölçütlere ve kurallara bağlanması, standartlaştırma", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "optimizasyon", "meaning": "Mevcut koşullar altında bir sistemden en yüksek verimi elde etme süreci, eniyileme", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "simülasyon", "meaning": "Gerçek bir sistemin veya olayın model üzerinden yapay olarak canlandırılması, benzetim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "entegrasyon", "meaning": "Ayrı parçaların uyumlu bir bütün oluşturacak şekilde birleştirilmesi, bütünleşme", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "inovasyon", "meaning": "Yeni ve değer yaratan ürün, yöntem veya hizmet geliştirme süreci, yenileşim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "irrasyonel", "meaning": "Akla ve mantık kurallarına aykırı olan, akıldışı", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "paradoksal", "meaning": "İlk bakışta çelişkili görünen ancak derin bir gerçekliği barındıran, çelişkili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "otoriterlik", "meaning": "Bireysel özgürlükleri kısıtlayarak katı ve tek merkezli buyurganlık uygulama durumu", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "bürokratik", "meaning": "Resmî dairelerdeki katı kural, kırtasiyecilik ve hiyerarşi düzenine dayalı", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "demokratikleşme", "meaning": "Toplum ve kurumların demokratik ilke ve katılım esasına göre dönüşmesi süreci", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "globalizasyon", "meaning": "Ekonomik, kültürel ve teknolojik ilişkilerin dünya ölçeğinde bütünleşmesi, küreselleşme", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "modernizasyon", "meaning": "Kurum veya yapıların çağdaş yöntem ve gereksinimlere göre yenilenmesi, çağdaşlaştırma", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sekülerizasyon", "meaning": "Toplumsal ve kurumsal alanların dinî otoriteden bağımsızlaşarak dünyevileşmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "rasyonalizasyon", "meaning": "Süreç veya düşüncelerin akılcı ve verimli ilkelere göre yeniden düzenlenmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "manipülasyon", "meaning": "İnsanları veya verileri kendi çıkarı doğrultusunda gizlice yönlendirme ve çarpıtma", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "provokasyon", "meaning": "Bir kimseyi veya topluluğu öfkelendirip istenmeyen bir tepkiye sürükleme, kışkırtma", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "rekonstrüksiyon", "meaning": "Yıkılmış veya bozulmuş bir yapıyı ya da olguyu özgün biçimine göre yeniden kurma", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dekonstrüksiyon", "meaning": "Bir metnin veya düşüncenin temel kabullerini parçalayarak yeniden çözümleme, yapıbozum", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "konsolidasyon", "meaning": "Dağınık güç veya borçların tek çatı altında toplanıp sağlamlaştırılması, pekiştirme", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "entelektüalite", "meaning": "Aydınlık düzeyi, düşünsel ve kültürel birikim niteliği", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "entelijansiya", "meaning": "Bir toplumun aydın, düşünür ve sanatçı kesimi", "origin": "Rusça/Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütefekkirlik", "meaning": "Derin düşünürlük, fikir adamı olma niteliği", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvaffakiyetsiz", "meaning": "Başarısız, sonuç alamamış", "origin": "Arapça/Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihbaratçı", "meaning": "Haber ve bilgi toplama alanında görev yapan uzman kimse", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihkakname", "meaning": "Bir kimsenin hak ettiği payı veya alacağı gösteren resmî belge", "origin": "Arapça/Farsça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstahsilat", "meaning": "Üreticiden elde edilen tarımsal veya sınai ürünler", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşavirlik", "meaning": "Bir konuda uzman görüşü ve yol göstericilik sunan danışmanlık görevi", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteahhitlik", "meaning": "Bir yapım veya hizmet işini sözleşme ile üstlenme mesleği, yüklenicilik", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müştereklik", "meaning": "Ortak olma durumu, ortaklık, paydaşlık", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstakillik", "meaning": "Bağımsızlık, başlı başına ve ayrı olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkülleşmek", "meaning": "Zorlaşmak, çözülmesi güç bir hâl almak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşahhaslaştırmak", "meaning": "Soyut bir düşünceyi somut örnek ve biçimlerle görünür kılmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikrarsızlık", "meaning": "Kararlılık ve düzenin bozulması, değişkenlik durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihdamlı", "meaning": "Çalışan veya iş gücü barındıran, görevlendirilmiş", "origin": "Arapça/Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihsalat", "meaning": "Yapılan üretimler, elde edilen ürünler bütünü", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteakiplik", "meaning": "Birbiri ardınca gelme, birbirini izleme durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehassıslık", "meaning": "Belirli bir alanda uzmanlık sahibi olma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecanisleşmek", "meaning": "Aynı cinsten ve bağdaşık duruma gelmek, türdeşleşmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütebessimlik", "meaning": "Güleç yüzlülük, hafifçe gülümseme hâli", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteredditlik", "meaning": "Kararsızlık, ikircikli davranma durumu", "origin": "Arapça/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşevveşleşmek", "meaning": "Karmaşık, dağınık ve düzensiz duruma gelmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "Çekoslovakyalılaştıramadıklarımızdanmışsınız", "meaning": "Türkçenin sondan eklemeli yapısını gösteren ünlü uzun yapım ve çekim eki zincirli sözcük", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "Afyonkarahisarlılaştıramadıklarımızdanmışsınız", "meaning": "Türkçede türetme ve çekim eklerinin bir arada kullanıldığı en uzun örnek sözcüklerden biri", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetizmacı", "meaning": "Elektromanyetizma alanında çalışan veya bu kuramı savunan uzman", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektrofizyolojik", "meaning": "Canlı hücre ve dokuların elektriksel özelliklerini inceleyen fizyoloji dalıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikofarmakoloji", "meaning": "İlaçların ruhsal durum, duygu ve davranışlar üzerindeki etkilerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nörofarmakoloji", "meaning": "İlaçların sinir sistemi hücreleri ve işleyişi üzerindeki etkilerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "immünopatoloji", "meaning": "Bağışıklık sisteminin hastalıklarla ilişkili bozukluklarını inceleyen tıp dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektroensefalografi", "meaning": "Beynin elektriksel etkinliğini kafa derisine yerleştirilen elektrotlarla kaydetme yöntemi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektrokardiyografi", "meaning": "Kalbin çalışması sırasında oluşan elektriksel akımları grafik olarak kaydetme yöntemi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ensefalomiyelit", "meaning": "Beyin ve omuriliğin birlikte iltihaplanmasıyla seyreden sinir sistemi hastalığı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "gastroenteroloji", "meaning": "Mide, bağırsak ve sindirim sistemi hastalıklarını inceleyen tıp uzmanlık dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "otorinolaringoloji", "meaning": "Kulak, burun ve boğaz hastalıklarını inceleyen tıp uzmanlık dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "oftalmoloji", "meaning": "Gözün yapısını, işlevlerini ve hastalıklarını inceleyen tıp bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "hematopatoloji", "meaning": "Kan, kemik iliği ve lenf dokusu hastalıklarını inceleyen patoloji dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nöroendokrinoloji", "meaning": "Sinir sistemi ile iç salgı bezleri arasındaki etkileşimi inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "immünoloji", "meaning": "Bağışıklık sisteminin yapısını ve işleyişini inceleyen tıp ve biyoloji dalı, bağışıklık bilimi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sitogenetik", "meaning": "Hücre içindeki kromozomların yapısını ve kalıtımla ilişkisini inceleyen genetik dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "biyoinformatik", "meaning": "Biyolojik verileri bilgisayar ve istatistik yöntemleriyle çözümleyen disiplinler arası bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "biyomühendislik", "meaning": "Mühendislik ilkelerini biyoloji ve tıp problemlerinin çözümüne uygulayan bilim dalı", "origin": "Fransızca/Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "termoelektrik", "meaning": "Isı farkından elektrik akımı veya elektrikten ısı farkı elde edilmesini sağlayan olay", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fotovoltaik", "meaning": "Güneş ışığını yarı iletkenler aracılığıyla doğrudan elektrik enerjisine dönüştüren sistem", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromekanik", "meaning": "Elektrik enerjisi ile mekanik hareketin birlikte çalıştığı sistemleri konu alan alan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetik", "meaning": "Elektrik ve manyetik alanların birbiriyle etkileşiminden doğan dalga veya etkiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "spektrofotometri", "meaning": "Maddelerin ışığı soğurma miktarını dalga boyuna göre ölçen nicel analiz yöntemi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kromatografi", "meaning": "Karışımlardaki bileşenleri hareketli ve sabit fazlar yardımıyla ayıran analiz yöntemi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kristalizasyon", "meaning": "Çözünmüş veya erimiş bir maddenin düzenli kristal yapı oluşturarak katılaşması", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "polimerizasyon", "meaning": "Küçük moleküllerin kimyasal bağlarla birleşerek uzun zincirli büyük moleküller oluşturması", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "karakterizasyon", "meaning": "Bir nesne, madde veya edebi kişinin ayırt edici niteliklerinin belirlenip betimlenmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "parametrizasyon", "meaning": "Bir sistem veya modelin davranışını belirleyen temel değişkenlerle ifade edilmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kavramsallaştırma", "meaning": "Düşünce ve olguları soyut kavramlar biçiminde sistemleştirme süreci", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kurumsallaştırma", "meaning": "Uygulama ve ilkeleri kalıcı kurumsal yapı ve kurallara dönüştürme işi", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kavramsallaştırılabilirlik", "meaning": "Bir olgunun soyut kavramlar hâlinde ifade edilebilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "uluslararasılaştırma", "meaning": "Bir ürün, hizmet veya çalışmayı farklı ülke ve kültürlere uyarlanabilir kılma süreci", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "standartlaştırılabilirlik", "meaning": "Farklı uygulama ve ürünlerin ortak bir ölçüte bağlanabilme niteliği", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "demokratikleştirilemeyen", "meaning": "Demokratik ilke ve katılım düzenine dönüştürülemeyen", "origin": "Fransızca/Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "merkezîleştirilemeyen", "meaning": "Tek bir yönetim merkezinde toplanamayan", "origin": "Arapça/Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "özelleştirilemeyen", "meaning": "Kamu mülkiyetinden özel kesime devredilemeyen", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kurumsallaştırılamayan", "meaning": "Kalıcı ve düzenli bir kurum yapısına kavuşturulamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "anlamlandırılamayan", "meaning": "Mantıklı veya tutarlı bir anlam verilemeyen", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "değerlendirilemeyen", "meaning": "Gerektiği gibi incelenip kıymeti belirlenemeyen", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "gerçekleştirilemeyen", "meaning": "Uygulamaya geçirilemeyen, yapılamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "yapılandırılamayan", "meaning": "Düzenli bir yapı ve biçime sokulamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sınıflandırılamayan", "meaning": "Belirli ölçütlere göre gruplara ayrılamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "bütünleştirilemeyen", "meaning": "Parçaları uyumlu bir bütün hâline getirilemeyen", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ayrıştırılamayan", "meaning": "Bileşenlerine veya öğelerine ayrılamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "belirsizleştirilemeyen", "meaning": "Açık ve seçik niteliği giderilip muğlaklaştırılamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nitelendirilemeyen", "meaning": "Belirli bir vasıf veya sıfatla tanımlanamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ilişkilendirilemeyen", "meaning": "Başka olgu veya kavramlarla bağ kurulamayan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tanımlanamayacak", "meaning": "Sınırları ve özellikleri açıkça belirtilemeyecek olan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "karşılaştırılamayacak", "meaning": "Benzerlik ve farklılık yönünden kıyaslanamayacak olan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşekkirane", "meaning": "Minnettar bir biçimde, gönül borcu duyarak", "origin": "Arapça/Farsça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteferrikattan", "meaning": "Çeşitli dağınık ve ayrıntı niteliğindeki şeylerden", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütehassıslaşmak", "meaning": "Belirli bir alanda derin uzmanlık kazanmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkülpesentleşmek", "meaning": "Giderek daha güç beğenen ve aşırı titiz biri olmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstahkemleştirmek", "meaning": "Savunmaya elverişli ve sağlam duruma getirmek, tahkim etmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvazenesizleştirmek", "meaning": "Dengesini ve uyumunu bozmak, ölçüsüz hâle getirmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istikrarsızlaştırmak", "meaning": "Düzen ve kararlılığını bozarak değişken hâle getirmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "istihbaratlaştırmak", "meaning": "Bilgi toplama ve analiz ağına dönüştürmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütecanisleştirmek", "meaning": "Aynı cinsten ve bağdaşık duruma getirmek, türdeşleştirmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşebbisane", "meaning": "Girişimci bir tavırla, atılgan biçimde", "origin": "Arapça/Farsça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşahhaslaştırılmak", "meaning": "Soyut durumdan çıkarılıp somut hâle getirilmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütefekkirane", "meaning": "Derin bir düşünür tavrıyla, düşünürcesine", "origin": "Arapça/Farsça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşevveşleştirmek", "meaning": "Karmaşık, dağınık ve anlaşılmaz duruma getirmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşkilatlandırılmak", "meaning": "Düzenli bir örgüt ve çalışma yapısına kavuşturulmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "yetkilendirilebilmek", "meaning": "Bir işi yapma hak ve yetkisi verilebilmek", "origin": "Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "özdeşleştirilebilmek", "meaning": "İki ayrı varlık veya kavramın aynı sayılabilmesi durumu", "origin": "Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "gerçekleştirilebilirlik", "meaning": "Bir plan veya projenin uygulamaya geçirilebilme düzeyi, yapılabilirlik", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sürdürülebilirlik", "meaning": "Kaynakları tüketmeden uzun vadede devam ettirilebilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dönüştürülebilirlik", "meaning": "Başka bir biçim veya işlev türüne çevrilebilme özelliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "uygulanabilirlik", "meaning": "Kuramsal bir düşüncenin pratikte hayata geçirilebilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "öngörülebilirlik", "meaning": "Gelecekteki gelişmelerin önceden tahmin edilebilme derecesi", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ölçülebilirlik", "meaning": "Nicel verilerle saptanıp kıyaslanabilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "denetlenebilirlik", "meaning": "Kurallara uygunluğunun incelenip kontrol edilebilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "açıklanabilirlik", "meaning": "Neden ve sonuçlarının anlaşılır biçimde ortaya konabilme özelliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "anlaşılabilirlik", "meaning": "Zihin tarafından kolayca kavranabilme niteliği, açıklık", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "karşılanabilirlik", "meaning": "Gereksinim veya maliyetlerin sağlanabilme düzeyi", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sınıflandırılabilirlik", "meaning": "Ortak özelliklere göre bölümlere ayrılabilme niteliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "tanımlanabilirlik", "meaning": "Ayırt edici niteliklerinin açıkça belirtilebilme özelliği", "origin": "Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetizmanın", "meaning": "Elektrik ve manyetizma etkileşimini inceleyen fizik dalına ait", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "senkronizasyonunun", "meaning": "Eş zamanlı çalışma ve uyum sürecine ilişkin", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dezenformasyonunun", "meaning": "Kasıtlı yanlış bilgilendirme faaliyetine ait", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "konjonktürelleşme", "meaning": "Dönemsel koşullara bağlı ve değişken bir nitelik kazanma", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "transandantalizm", "meaning": "Duyu deneyimini aşan aşkın gerçekliği savunan felsefi yaklaşım", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "antropomorfolojik", "meaning": "İnsanbiçimci yapı ve biçim özellikleriyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikofizyolojinin", "meaning": "Ruhsal ve bedensel işlevler arasındaki bağı inceleyen bilime ait", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "paleontolojik", "meaning": "Fosil bilimiyle ve eski çağ canlılarıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "etnomüzikolojik", "meaning": "Kültürler arası müzik araştırmalarıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nöropsikofarmakolojik", "meaning": "İlaçların sinir sistemi ve psikolojik süreçler üzerindeki etkileriyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "otorinolaringolojik", "meaning": "Kulak, burun ve boğaz hekimliği alanıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektroensefalografik", "meaning": "Beyin elektriksel aktivitesi ölçüm yöntemiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektrokardiyografik", "meaning": "Kalp elektriksel aktivitesi kayıt yöntemiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "gastroenterolojik", "meaning": "Sindirim sistemi bilimi ve hastalıklarıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "immünopatolojik", "meaning": "Bağışıklık sistemi hastalıklarını inceleyen bilimle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nöroendokrinolojik", "meaning": "Sinir ve hormon sistemlerinin ortak işleyişiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "spektrofotometrik", "meaning": "Işık soğurma tayfı ölçüm tekniğiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kristalografik", "meaning": "Kristallerin atomik ve geometrik yapısını inceleyen bilimle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mikrobiyolojik", "meaning": "Mikroorganizmaları inceleyen bilim dalıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "jeomorfolojik", "meaning": "Yeryüzü şekillerini inceleyen bilim dalıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dezoksiribonükleik", "meaning": "Canlıların kalıtsal bilgisini taşıyan DNA molekülünün tam bilimsel adı", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikonöroimmünoloji", "meaning": "Ruhsal süreçler, sinir sistemi ve bağışıklık sistemi arasındaki etkileşimi inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "arteriyoskleroz", "meaning": "Atardamar duvarlarının kalınlaşıp esnekliğini yitirmesiyle oluşan damar sertliği", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "hiperkolesterolemi", "meaning": "Kanda kolesterol düzeyinin normal sınırların üzerine çıkması durumu", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "trombositopeni", "meaning": "Kanda pıhtılaşmayı sağlayan trombosit hücrelerinin normalin altına düşmesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "fotofosforilasyon", "meaning": "Fotosentez sırasında ışık enerjisi kullanılarak ATP sentezlenmesi olayı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "dekarboksilasyon", "meaning": "Organik bir molekülden karboksil grubunun karbondioksit olarak ayrılması tepkimesi", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kardiyovasküler", "meaning": "Kalp ve kan damarları sistemiyle ilgili olan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "serebrovasküler", "meaning": "Beyni besleyen kan damarları ve bunların işlevleriyle ilgili olan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteselsilen", "meaning": "Birbirine zincirleme biçimde bağlı olarak, art arda", "origin": "Arapça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteazzım", "meaning": "Kendini büyük gören, kibirli, gururlu", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteaffin", "meaning": "Kötü kokan, bozulmuş, kokuşmuş", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müsteşrik", "meaning": "Doğu dilleri, tarihi ve kültürleri üzerine araştırma yapan Batılı bilgin, şarkiyatçı", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstebit", "meaning": "Zorbalıkla ve baskıyla yöneten, diktatör", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşair", "meaning": "Gerçek şair olmadığı hâlde şairlik taslayan kimse", "origin": "Arapça", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvakkaten", "meaning": "Geçici bir süre için, geçici olarak", "origin": "Arapça", "word_type": "zarf", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "teşkilatlanmak", "meaning": "Düzenli bir örgüt veya yapı oluşturmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstenkif", "meaning": "Çekimser kalan, herhangi bir yönde oy kullanmayan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütebahhir", "meaning": "Bilgisi deniz gibi engin olan, derin bilgin", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteyakkız", "meaning": "Uyanık, tetikte, her an dikkatli bulunan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütekâmil", "meaning": "Gelişmiş, olgunlaşmış, eksiksiz hâle gelmiş", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteveccih", "meaning": "Bir tarafa doğru yönelmiş, dönük", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "mütevellit", "meaning": "Bir sebepten doğan, ileri gelen, kaynaklanan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteselsil", "meaning": "Zincirleme, birbirine bağlı olarak sürüp giden", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müstehzi", "meaning": "Alaycı, gizliden gizliye alay eden", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "münhasır", "meaning": "Yalnızca bir kimseye veya şeye özgü olan", "origin": "Arapça", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikolinguistik", "meaning": "Dil edinimi ve kullanımının zihinsel süreçlerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nörolinguistik", "meaning": "Beyin ve sinir sisteminin dil işlevleriyle ilişkisini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetizm", "meaning": "Elektrik ve manyetizma olaylarını inceleyen fizik kuramı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "termodinamiksel", "meaning": "Isı ve enerji dönüşümleri yasalarıyla ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "konvansiyonel", "meaning": "Geleneksel, alışılmış yöntem ve kurallara dayalı", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "enstrümantalizm", "meaning": "Bilgi ve kuramları yalnızca pratik bir araç olarak gören felsefe akımı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "ekzistansiyalizm", "meaning": "İnsanın kendi varoluşunu ve özgür seçimlerini merkeze alan felsefe akımı, varoluşçuluk", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "strüktüralizm", "meaning": "Olguları aralarındaki yapısal ilişkiler ağı içinde inceleyen yaklaşım, yapısalcılık", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "determinizm", "meaning": "Her olayın zorunlu olarak önceki nedenlere bağlı olduğunu savunan öğreti, belirlenimcilik", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "indeterminizm", "meaning": "Evrendeki olayların mutlak nedenlere bağlı olmadığını savunan öğreti", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "otorinolaringolog", "meaning": "Kulak, burun ve boğaz hastalıkları uzmanı hekim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektrokardiyogram", "meaning": "Kalbin elektriksel etkinliğini gösteren grafik çıktı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektroensefalogram", "meaning": "Beynin elektriksel dalgalarını gösteren grafik kayıt", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kardiyopulmoner", "meaning": "Kalp ve akciğer sistemlerinin ikisiyle birden ilgili olan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "bronkopnömoni", "meaning": "Bronşlar ve akciğer dokusunun birlikte iltihaplanması durumu", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "glikoneogenez", "meaning": "Karbonhidrat dışı kaynaklardan glikoz sentezlenmesi biyokimyasal süreci", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "oksidatif", "meaning": "Yükseltgenme tepkimelerine bağlı olarak gerçekleşen süreçle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "immünosüpresif", "meaning": "Bağışıklık sisteminin tepkisini baskılayan veya azaltan", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "nörodejeneratif", "meaning": "Sinir hücrelerinin ilerleyici biçimde yapısını ve işlevini kaybetmesiyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "farmakokinetik", "meaning": "İlacın vücutta emilim, dağılım, metabolizma ve atılım süreçlerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "farmakodinamik", "meaning": "İlaçların vücut üzerindeki biyokimyasal ve fizyolojik etkilerini inceleyen bilim", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kronobiyoloji", "meaning": "Canlı organizmalardaki biyolojik saat ve ritimleri inceleyen bilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "sosyolinguistik", "meaning": "Dilin toplumsal yapı, kültür ve gruplarla ilişkisini inceleyen dilbilim dalı", "origin": "Fransızca", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müteşebbisleştirilmek", "meaning": "Girişimci bir nitelik kazandırılmak", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "kurumsallaştırılamayacak", "meaning": "Kalıcı bir kurum yapısına dönüştürülemeyecek olan", "origin": "Türkçe", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "uluslararasılaştırılmak", "meaning": "Farklı ülkeler ve kültürler düzeyine taşınmak", "origin": "Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "muvaffakiyetsizleşmek", "meaning": "Başarısız bir duruma düşmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "müşkülpesentleştirilmek", "meaning": "Aşırı titiz ve güç beğenir hâle getirilmek", "origin": "Arapça/Türkçe", "word_type": "fiil", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "elektromanyetizmacılık", "meaning": "Elektromanyetizma kuramı veya uzmanlığı alanı", "origin": "Fransızca/Türkçe", "word_type": "isim", "example": "", "synonyms": [], "wrong_spellings": []}, {"word": "psikofarmakolojik", "meaning": "İlaçların ruhsal ve sinirsel süreçler üzerindeki etkileriyle ilgili", "origin": "Fransızca", "word_type": "sıfat", "example": "", "synonyms": [], "wrong_spellings": []}], "bitisik": [{"correct": "birçok", "wrong": "bir çok", "meaning": "Sayıca çok olan, hayli, epeyce (belgisiz sıfat)"}, {"correct": "birkaç", "wrong": "bir kaç", "meaning": "Sayısı kesin olmayan, az sayıda (belgisiz sıfat)"}, {"correct": "hiçbir", "wrong": "hiç bir", "meaning": "Tümüyle yokluk bildiren belgisiz sıfat"}, {"correct": "herhangi", "wrong": "her hangi", "meaning": "Belli bir ayrım gözetmeksizin, rastgele biri"}, {"correct": "biraz", "wrong": "bir az", "meaning": "Az miktarda, bir parça"}, {"correct": "pek çok", "wrong": "pekçok", "meaning": "Çok fazla, oldukça çok sayıda"}, {"correct": "her şey", "wrong": "herşey", "meaning": "Var olan tüm nesne, olay ve durumların bütünü ('şey' daima ayrı yazılır)"}, {"correct": "bir şey", "wrong": "birşey", "meaning": "Belirsiz herhangi bir nesne veya durum ('şey' daima ayrı yazılır)"}, {"correct": "hiçbir şey", "wrong": "hiç bir şey", "meaning": "Hiçbiri, en küçük bir nesne veya durum bile"}, {"correct": "sağ ol", "wrong": "sağol", "meaning": "Teşekkür ve iyi dilek bildiren söz"}, {"correct": "hoşça kal", "wrong": "hoşçakal", "meaning": "Ayrılırken söylenen esenlik dileği sözü"}, {"correct": "birbiri", "wrong": "bir biri", "meaning": "İki veya daha fazla şeyin karşılıklı durumu"}, {"correct": "vazgeçmek", "wrong": "vaz geçmek", "meaning": "Kendi isteğiyle bırakmak, caymak"}, {"correct": "varsaymak", "wrong": "var saymak", "meaning": "Olmuş veya doğru kabul etmek, farz etmek"}, {"correct": "başvurmak", "wrong": "baş vurmak", "meaning": "Bir işin çözümü için yetkili yere veya kaynağa müracaat etmek"}, {"correct": "fark etmek", "wrong": "farketmek", "meaning": "Ayrımsamak, seçmek, bilincine varmak (ses olayı olmadığı için ayrı)"}, {"correct": "terk etmek", "wrong": "terketmek", "meaning": "Bırakıp gitmek, ayrılmak (ses olayı olmadığı için ayrı)"}, {"correct": "arz etmek", "wrong": "arzetmek", "meaning": "Sunmak, bildirmek (ses olayı olmadığı için ayrı)"}, {"correct": "kabul etmek", "wrong": "kabuletmek", "meaning": "Onaylamak, razı olmak (ses olayı olmadığı için ayrı)"}, {"correct": "reddetmek", "wrong": "red etmek", "meaning": "Geri çevirmek, kabul etmemek (ünsüz türemesi olduğu için bitişik)"}, {"correct": "hissetmek", "wrong": "his etmek", "meaning": "Duyumsamak, sezmek (ünsüz türemesi olduğu için bitişik)"}, {"correct": "affetmek", "wrong": "af etmek", "meaning": "Bağışlamak, suçunu hoş görmek (ünsüz türemesi olduğu için bitişik)"}, {"correct": "ayakkabı", "wrong": "ayak kabı", "meaning": "Ayağa giyilen giyecek, pabuç (kalıplaşmış birleşik ad)"}, {"correct": "anayasa", "wrong": "ana yasa", "meaning": "Bir devletin temel yönetim ve hak ilkelerini belirleyen en üst yasa"}, {"correct": "ana dili", "wrong": "anadili", "meaning": "İnsanın doğup büyüdüğü aile ve çevrede edindiği ilk dil"}, {"correct": "hafta sonu", "wrong": "haftasonu", "meaning": "Cumartesi ve pazar günlerini kapsayan tatil süresi"}, {"correct": "hafta içi", "wrong": "haftaiçi", "meaning": "Pazartesi ile cuma arasındaki çalışma günleri"}, {"correct": "yüz yüze", "wrong": "yüzyüze", "meaning": "Karşılıklı, doğrudan doğruya (ikilemeler ayrı yazılır)"}, {"correct": "el ele", "wrong": "elele", "meaning": "Birlik içinde, dayanışma hâlinde (ikilemeler ayrı yazılır)"}, {"correct": "art arda", "wrong": "artarda", "meaning": "Birbiri peşi sıra, kesintisiz olarak (ikilemeler ayrı yazılır)"}, {"correct": "başsağlığı", "wrong": "baş sağlığı", "meaning": "Bir yakını ölen kimseye sabır ve esenlik dileme"}, {"correct": "başöğretmen", "wrong": "baş öğretmen", "meaning": "Başta gelen öğretmen ('baş' sözcüğüyle kurulan sıfat tamlamaları bitişik)"}, {"correct": "ön söz", "wrong": "önsöz", "meaning": "Bir kitabın giriş bölümünde yer alan tanıtım yazısı"}, {"correct": "alt yazı", "wrong": "altyazı", "meaning": "Film veya görsellerin alt bölümünde yer alan açıklayıcı yazı"}, {"correct": "iş birliği", "wrong": "işbirliği", "meaning": "Ortak bir amaç için güç ve emekleri birleştirme"}, {"correct": "el birliği", "wrong": "elbirliği", "meaning": "Birden çok kişinin bir işi birlikte yapması"}, {"correct": "göz ardı", "wrong": "gözardı", "meaning": "Önemsemeyip dikkate almama (göz ardı etmek)"}, {"correct": "yanı sıra", "wrong": "yanısıra", "meaning": "Yanında, bununla birlikte ('sıra' sözcüğüyle kurulanlar ayrı)"}, {"correct": "peşi sıra", "wrong": "peşisıra", "meaning": "Hemen arkasından, ardı sıra"}, {"correct": "ardı sıra", "wrong": "ardısıra", "meaning": "Arkasından, peşinden giderek"}, {"correct": "yer çekimi", "wrong": "yerçekimi", "meaning": "Yerkürenin cisimleri kendine doğru çekme kuvveti"}, {"correct": "dil bilimi", "wrong": "dilbilimi", "meaning": "Dillerin yapısını, gelişimini ve işleyişini inceleyen bilim"}, {"correct": "bilim kurgu", "wrong": "bilimkurgu", "meaning": "Bilimsel ve teknolojik gelişmeleri konu alan kurgu türü"}, {"correct": "doğal gaz", "wrong": "doğalgaz", "meaning": "Yer altından çıkarılan yanıcı gaz karışımı"}, {"correct": "kuru yemiş", "wrong": "kuruyemiş", "meaning": "Fındık, fıstık, leblebi gibi kurutulmuş yemişlerin genel adı"}, {"correct": "kara yolu", "wrong": "karayolu", "meaning": "Kara taşıtlarının ulaşımı için yapılmış yol"}, {"correct": "hava yolu", "wrong": "havayolu", "meaning": "Hava taşıtlarıyla yapılan ulaşım yolu"}, {"correct": "demir yolu", "wrong": "demiryolu", "meaning": "Trenlerin üzerinde hareket ettiği raylı yol"}, {"correct": "deniz yolu", "wrong": "denizyolu", "meaning": "Deniz taşıtlarıyla yapılan ulaşım yolu"}, {"correct": "olağanüstü", "wrong": "olağan üstü", "meaning": "Alışılmışın dışında kalan, fevkalade ('üstü' somut yer bildirmiyorsa bitişik)"}, {"correct": "gerçeküstü", "wrong": "gerçek üstü", "meaning": "Görünen gerçekliği aşan, sürrealist"}, {"correct": "doğaüstü", "wrong": "doğa üstü", "meaning": "Doğa yasalarının dışında veya üstünde sayılan"}, {"correct": "bilinçaltı", "wrong": "bilinç altı", "meaning": "Bilinç düzeyinin dışında kalan zihinsel süreçler bütünü"}, {"correct": "akşamüstü", "wrong": "akşam üstü", "meaning": "Akşama yakın zaman, akşamüzeri"}, {"correct": "ayaküstü", "wrong": "ayak üstü", "meaning": "Oturmadan, aceleyle, ayakta"}, {"correct": "huzurevi", "wrong": "huzur evi", "meaning": "Yaşlıların bakım ve barınma gereksinimlerinin karşılandığı kurum ('ev' ile kurulanlar bitişik)"}, {"correct": "öğretmenevi", "wrong": "öğretmen evi", "meaning": "Öğretmenlerin konaklama ve sosyal etkinlik tesisi"}, {"correct": "yayınevi", "wrong": "yayın evi", "meaning": "Kitap, dergi vb. yayınları basıp yayımlayan kuruluş"}, {"correct": "basımevi", "wrong": "basım evi", "meaning": "Kitap ve dergilerin basıldığı yer, matbaa"}, {"correct": "gökkuşağı", "wrong": "gök kuşağı", "meaning": "Yağmur sonrası gökyüzünde oluşan yedi renkli yay"}, {"correct": "gecekondu", "wrong": "gece kondu", "meaning": "İmar izni olmadan kısa sürede yapılmış konut"}, {"correct": "demirbaş", "wrong": "demir baş", "meaning": "Bir kurumda kayıtlı olup uzun süre kullanılan eşya"}, {"correct": "öngörmek", "wrong": "ön görmek", "meaning": "Bir olayın olacağını önceden kestirmek, tahmin etmek"}, {"correct": "birtakım", "wrong": "bir takım", "meaning": "Bazı, kimi (belgisiz sıfat olarak 'birtakım sorunlar' anlamında)"}, {"correct": "suçüstü", "wrong": "suç üstü", "meaning": "Suç işlenirken yakalanma durumu"}, {"correct": "yüzüstü", "wrong": "yüz üstü", "meaning": "Yüzü yere dönük biçimde; tamamlanmadan bırakılmış"}, {"correct": "ikindiüstü", "wrong": "ikindi üstü", "meaning": "İkindi vaktine doğru, ikindiüzeri"}, {"correct": "öğleüstü", "wrong": "öğle üstü", "meaning": "Öğle saatine yakın zaman"}, {"correct": "vatansever", "wrong": "vatan sever", "meaning": "Yurdunu yürekten seven, yurtsever"}, {"correct": "hayırsever", "wrong": "hayır sever", "meaning": "Yoksullara ve muhtaçlara yardım etmeyi seven"}, {"correct": "değerbilir", "wrong": "değer bilir", "meaning": "İyiliğin ve emeğin kıymetini takdir eden, kadirşinas"}, {"correct": "karıncaincitmez", "wrong": "karınca incitmez", "meaning": "Hiç kimseye zararı dokunmayan, çok yumuşak huylu"}, {"correct": "barışsever", "wrong": "barış sever", "meaning": "Savaşa karşı olan, barışı savunan"}, {"correct": "konuksever", "wrong": "konuk sever", "meaning": "Misafir ağırlamaktan hoşlanan, misafirperver"}, {"correct": "çöpçatan", "wrong": "çöp çatan", "meaning": "Evlenmeye aracılık eden kimse"}, {"correct": "cankurtaran", "wrong": "can kurtaran", "meaning": "Boğulma tehlikesi geçirenleri kurtaran görevli; ambulans"}, {"correct": "gökdelen", "wrong": "gök delen", "meaning": "Çok katlı, yüksek modern yapı"}, {"correct": "dalgakıran", "wrong": "dalga kıran", "meaning": "Limanları dalgaların etkisinden korumak için yapılan set"}, {"correct": "başyazar", "wrong": "baş yazar", "meaning": "Bir gazete veya derginin başyazılarını yazan yazar"}, {"correct": "başhekim", "wrong": "baş hekim", "meaning": "Bir hastanenin yönetiminden sorumlu en yetkili hekim"}, {"correct": "başrol", "wrong": "baş rol", "meaning": "Bir tiyatro veya sinema eserindeki en önemli rol"}, {"correct": "aşçıbaşı", "wrong": "aşçı başı", "meaning": "Bir mutfaktaki aşçıların yöneticisi"}, {"correct": "elebaşı", "wrong": "ele başı", "meaning": "Yasa dışı bir topluluğun yöneticisi, önderi"}, {"correct": "su çiçeği", "wrong": "suçiçeği", "meaning": "Genellikle çocukluk çağında görülen bulaşıcı döküntülü hastalık"}, {"correct": "köpek balığı", "wrong": "köpekbalığı", "meaning": "Kıkırdaklı balıklar sınıfından yırtıcı deniz hayvanı"}, {"correct": "deve kuşu", "wrong": "devekuşu", "meaning": "Uçamayan, çok hızlı koşabilen iri bir kuş türü"}, {"correct": "ateş böceği", "wrong": "ateşböceği", "meaning": "Karanlıkta ışık saçabilen küçük böcek türü"}, {"correct": "ağustos böceği", "wrong": "ağustosböceği", "meaning": "Yaz aylarında yüksek sesle öten böcek türü"}, {"correct": "çiğ köfte", "wrong": "çiğköfte", "meaning": "İnce bulgur, baharat ve salçanın yoğrulmasıyla yapılan yiyecek"}, {"correct": "yeşil zeytin", "wrong": "yeşilzeytin", "meaning": "Olgunlaşıp kararmadan toplanan yeşil renkli zeytin"}, {"correct": "iç savaş", "wrong": "içsavaş", "meaning": "Aynı ülke vatandaşları veya grupları arasında çıkan silahlı çatışma"}, {"correct": "dış borç", "wrong": "dışborç", "meaning": "Bir ülkenin yabancı kaynaklardan aldığı borç"}, {"correct": "öz eleştiri", "wrong": "özeleştiri", "meaning": "Kişinin kendi davranış ve düşüncelerini eleştirmesi"}, {"correct": "alçak gönüllü", "wrong": "alçakgönüllü", "meaning": "Kibirden uzak, mütevazı"}, {"correct": "açıkgöz", "wrong": "açık göz", "meaning": "Kendi çıkarını her şeyin üstünde tutan, kurnaz, uyanık"}, {"correct": "soğukkanlı", "wrong": "soğuk kanlı", "meaning": "Tehlike ve heyecan anlarında telaşa kapılmadan sakin kalabilen"}], "karsilik": [{"prompt": "simülasyon", "correct": "benzetim", "category": "karsilik"}, {"prompt": "entegrasyon", "correct": "bütünleşme", "category": "karsilik"}, {"prompt": "inovasyon", "correct": "yenileşim", "category": "karsilik"}, {"prompt": "manipülasyon", "correct": "yönlendirme", "category": "karsilik"}, {"prompt": "koordinasyon", "correct": "eşgüdüm", "category": "karsilik"}, {"prompt": "konsolidasyon", "correct": "pekiştirme", "category": "karsilik"}, {"prompt": "dekonstrüksiyon", "correct": "yapıbozum", "category": "karsilik"}, {"prompt": "epistemoloji", "correct": "bilgi kuramı", "category": "karsilik"}, {"prompt": "ontoloji", "correct": "varlıkbilim", "category": "karsilik"}, {"prompt": "fenomenoloji", "correct": "görüngübilim", "category": "karsilik"}, {"prompt": "metodoloji", "correct": "yöntembilim", "category": "karsilik"}, {"prompt": "antropoloji", "correct": "insanbilim", "category": "karsilik"}, {"prompt": "sosyoloji", "correct": "toplumbilim", "category": "karsilik"}, {"prompt": "psikoloji", "correct": "ruhbilim", "category": "karsilik"}, {"prompt": "hidroloji", "correct": "subilim", "category": "karsilik"}, {"prompt": "klimatoloji", "correct": "iklimbilim", "category": "karsilik"}, {"prompt": "astronomi", "correct": "gökbilim", "category": "karsilik"}, {"prompt": "kozmoloji", "correct": "evrenbilim", "category": "karsilik"}, {"prompt": "terminoloji", "correct": "terimbilim", "category": "karsilik"}, {"prompt": "arkeoloji", "correct": "kazıbilim", "category": "karsilik"}, {"prompt": "morfoloji", "correct": "biçimbilim", "category": "karsilik"}, {"prompt": "semantik", "correct": "anlambilim", "category": "karsilik"}, {"prompt": "fonetik", "correct": "sesbilgisi", "category": "karsilik"}, {"prompt": "fonoloji", "correct": "sesbilim", "category": "karsilik"}, {"prompt": "hermenötik", "correct": "yorumbilim", "category": "karsilik"}, {"prompt": "globalizasyon", "correct": "küreselleşme", "category": "karsilik"}, {"prompt": "modernizasyon", "correct": "çağdaşlaştırma", "category": "karsilik"}, {"prompt": "sekülerizasyon", "correct": "dünyevileşme", "category": "karsilik"}, {"prompt": "optimizasyon", "correct": "eniyileme", "category": "karsilik"}, {"prompt": "standardizasyon", "correct": "standartlaştırma", "category": "karsilik"}, {"prompt": "organizasyon", "correct": "örgütlenme", "category": "karsilik"}, {"prompt": "metamorfoz", "correct": "başkalaşım", "category": "karsilik"}, {"prompt": "antropomorfizm", "correct": "insanbiçimcilik", "category": "karsilik"}, {"prompt": "determinizm", "correct": "belirlenimcilik", "category": "karsilik"}, {"prompt": "provokasyon", "correct": "kışkırtma", "category": "karsilik"}, {"prompt": "perspektif", "correct": "bakış açısı", "category": "karsilik"}, {"prompt": "kriter", "correct": "ölçüt", "category": "karsilik"}, {"prompt": "hipotez", "correct": "varsayım", "category": "karsilik"}, {"prompt": "analiz", "correct": "çözümleme", "category": "karsilik"}, {"prompt": "sentez", "correct": "bireşim", "category": "karsilik"}, {"prompt": "teori", "correct": "kuram", "category": "karsilik"}, {"prompt": "adaptasyon", "correct": "uyarlama", "category": "karsilik"}, {"prompt": "senkronizasyon", "correct": "eşzamanlama", "category": "karsilik"}, {"prompt": "objektif", "correct": "nesnel", "category": "karsilik"}, {"prompt": "subjektif", "correct": "öznel", "category": "karsilik"}], "es_zit": [{"prompt": "bedbin (Zıt Anlamlısı)", "correct": "nikbin", "category": "es_zit"}, {"prompt": "müspet (Zıt Anlamlısı)", "correct": "menfi", "category": "es_zit"}, {"prompt": "muvaffakiyet (Zıt Anlamlısı)", "correct": "hezimet", "category": "es_zit"}, {"prompt": "mücerret (Zıt Anlamlısı)", "correct": "müşahhas", "category": "es_zit"}, {"prompt": "tevazu (Zıt Anlamlısı)", "correct": "kibir", "category": "es_zit"}, {"prompt": "feragat (Zıt Anlamlısı)", "correct": "ihtiras", "category": "es_zit"}, {"prompt": "payidar (Zıt Anlamlısı)", "correct": "fani", "category": "es_zit"}, {"prompt": "istikrar (Zıt Anlamlısı)", "correct": "istikrarsızlık", "category": "es_zit"}, {"prompt": "müteşekkir (Eş Anlamlısı)", "correct": "minnettar", "category": "es_zit"}, {"prompt": "mütemadiyen (Eş Anlamlısı)", "correct": "sürekli", "category": "es_zit"}, {"prompt": "istihza (Eş Anlamlısı)", "correct": "alay", "category": "es_zit"}, {"prompt": "müşkül (Eş Anlamlısı)", "correct": "zor", "category": "es_zit"}, {"prompt": "münevver (Eş Anlamlısı)", "correct": "aydın", "category": "es_zit"}, {"prompt": "müellif (Eş Anlamlısı)", "correct": "yazar", "category": "es_zit"}, {"prompt": "mütefekkir (Eş Anlamlısı)", "correct": "düşünür", "category": "es_zit"}, {"prompt": "muvazene (Eş Anlamlısı)", "correct": "denge", "category": "es_zit"}, {"prompt": "kıstas (Eş Anlamlısı)", "correct": "ölçüt", "category": "es_zit"}, {"prompt": "tenakuz (Eş Anlamlısı)", "correct": "çelişki", "category": "es_zit"}, {"prompt": "tahayyül (Eş Anlamlısı)", "correct": "hayal etme", "category": "es_zit"}, {"prompt": "tefekkür (Eş Anlamlısı)", "correct": "derin düşünme", "category": "es_zit"}, {"prompt": "meşakkat (Eş Anlamlısı)", "correct": "zahmet", "category": "es_zit"}, {"prompt": "feraset (Eş Anlamlısı)", "correct": "sezgi", "category": "es_zit"}, {"prompt": "basiret (Eş Anlamlısı)", "correct": "sağgörü", "category": "es_zit"}, {"prompt": "istikrah (Eş Anlamlısı)", "correct": "tiksinme", "category": "es_zit"}, {"prompt": "telmih (Eş Anlamlısı)", "correct": "anıştırma", "category": "es_zit"}, {"prompt": "tezyin (Eş Anlamlısı)", "correct": "süsleme", "category": "es_zit"}, {"prompt": "münzevi (Eş Anlamlısı)", "correct": "yalnız", "category": "es_zit"}, {"prompt": "müstear (Eş Anlamlısı)", "correct": "takma ad", "category": "es_zit"}, {"prompt": "müstesna (Eş Anlamlısı)", "correct": "seçkin", "category": "es_zit"}, {"prompt": "müstakil (Eş Anlamlısı)", "correct": "bağımsız", "category": "es_zit"}, {"prompt": "müstakbel (Eş Anlamlısı)", "correct": "gelecek", "category": "es_zit"}, {"prompt": "müphem (Eş Anlamlısı)", "correct": "belirsiz", "category": "es_zit"}, {"prompt": "mütereddit (Eş Anlamlısı)", "correct": "kararsız", "category": "es_zit"}, {"prompt": "mütehassıs (Eş Anlamlısı)", "correct": "uzman", "category": "es_zit"}, {"prompt": "müteşebbis (Eş Anlamlısı)", "correct": "girişimci", "category": "es_zit"}, {"prompt": "müşahede (Eş Anlamlısı)", "correct": "gözlem", "category": "es_zit"}, {"prompt": "istihsal (Eş Anlamlısı)", "correct": "üretim", "category": "es_zit"}, {"prompt": "istihlak (Eş Anlamlısı)", "correct": "tüketim", "category": "es_zit"}, {"prompt": "istintak (Eş Anlamlısı)", "correct": "sorgulama", "category": "es_zit"}, {"prompt": "istişare (Eş Anlamlısı)", "correct": "danışma", "category": "es_zit"}], "deyim": [{"prompt": "Kılı kırk yarmak", "correct": "En ince ayrıntısına kadar titizlikle incelemek", "category": "deyim"}, {"prompt": "Göz ardı etmek", "correct": "Gereken önemi vermeyip dikkate almamak", "category": "deyim"}, {"prompt": "İğneyle kuyu kazmak", "correct": "Yetersiz araçlarla çok güç ve sabır isteyen bir işi başarmaya çalışmak", "category": "deyim"}, {"prompt": "Pireyi deve yapmak", "correct": "Önemsiz, küçük bir olayı aşırı derecede büyütmek", "category": "deyim"}, {"prompt": "Etekleri tutuşmak", "correct": "Çok telaşlanmak, büyük bir korku ve heyecan içine düşmek", "category": "deyim"}, {"prompt": "Sütten ağzı yanan yoğurdu üfleyerek yer", "correct": "Bir olaydan zarar gören kimse benzer durumlarda aşırı tedbirli davranır", "category": "deyim"}, {"prompt": "Taşıma su ile değirmen dönmez", "correct": "Başkalarının geçici yardımlarıyla sürekli bir iş yürütülemez", "category": "deyim"}, {"prompt": "Mum dibine ışık vermez", "correct": "Bir kimse başkalarına yaptığı yardımı kendi yakınlarına yapamaz", "category": "deyim"}, {"prompt": "Keskin sirke küpüne zarar", "correct": "Öfkeli ve sert kimse en çok kendisine zarar verir", "category": "deyim"}, {"prompt": "Söz gümüşse sükût altındır", "correct": "Konuşmak yerine yerinde susmayı bilmek daha değerlidir", "category": "deyim"}, {"prompt": "Ağaç yaşken eğilir", "correct": "İnsanlar küçük yaşta kolayca eğitilip biçimlendirilir", "category": "deyim"}, {"prompt": "Damlaya damlaya göl olur", "correct": "Küçük birikimler zamanla büyük bir varlığa dönüşür", "category": "deyim"}, {"prompt": "Sakla samanı gelir zamanı", "correct": "Gereksiz görülen şey bile ileride işe yarayabilir", "category": "deyim"}, {"prompt": "Üzüm üzüme baka baka kararır", "correct": "Bir arada bulunan kimseler zamanla birbirinin huyunu kapar", "category": "deyim"}, {"prompt": "Komşu komşunun külüne muhtaçtır", "correct": "İnsanlar en küçük ihtiyaçlarında bile yakın çevresine gereksinim duyar", "category": "deyim"}, {"prompt": "Lafla peynir gemisi yürümez", "correct": "Yalnızca konuşmakla iş başarılmaz, eylem gerekir", "category": "deyim"}, {"prompt": "Ateş düştüğü yeri yakar", "correct": "Bir acıyı en derinden yalnızca o acıyı yaşayan kimse hisseder", "category": "deyim"}, {"prompt": "Yalancının mumu yatsıya kadar yanar", "correct": "Söylenen yalan çok geçmeden mutlaka ortaya çıkar", "category": "deyim"}, {"prompt": "Gülü seven dikenine katlanır", "correct": "Sevilen bir şeyin getirdiği sıkıntılara da sabırla katlanılır", "category": "deyim"}, {"prompt": "Rüzgâr eken fırtına biçer", "correct": "Kötülük yapan kimse daha büyük bir kötülükle karşılaşır", "category": "deyim"}, {"prompt": "Körle yatan şaşı kalkar", "correct": "Kötü veya kusurlu kimselerle arkadaşlık eden onlardan etkilenir", "category": "deyim"}, {"prompt": "Ayağını yorganına göre uzat", "correct": "Harcamalarını gelirine göre ayarlamalısın", "category": "deyim"}, {"prompt": "Davulun sesi uzaktan hoş gelir", "correct": "Bir işin içinde olmayanlar o işi kolay ve güzel sanır", "category": "deyim"}, {"prompt": "Deveye hendek atlatmak", "correct": "Bir kimseye yapılması çok güç bir işi yaptırmaya çalışmak", "category": "deyim"}, {"prompt": "Gözden ırak olan gönülden de ırak olur", "correct": "Birbirinden uzak kalanların zamanla sevgisi ve ilgisi azalır", "category": "deyim"}, {"prompt": "Minareyi çalan kılıfını uydurur", "correct": "Büyük bir suç veya haksızlık yapan kişi bahanesini de önceden hazırlar", "category": "deyim"}, {"prompt": "Kaz gelecek yerden tavuk esirgenmez", "correct": "Büyük bir kazanç beklenen iş için küçük harcamalardan kaçınılmaz", "category": "deyim"}, {"prompt": "Büyük lokma ye büyük söz söyleme", "correct": "İnsan ileride gerçekleştiremeyeceği iddialı sözler söylememelidir", "category": "deyim"}, {"prompt": "Can çıkmayınca huy çıkmaz", "correct": "İnsanın kökleşmiş alışkanlıkları ömür boyu kolay kolay değişmez", "category": "deyim"}, {"prompt": "Balık baştan kokar", "correct": "Bir topluluk veya kurumdaki bozulma önce yöneticilerden başlar", "category": "deyim"}, {"prompt": "Bakarsan bağ, bakmazsan dağ olur", "correct": "Emek verilen iş gelişip güzelleşir, ihmal edilen ise bozulur", "category": "deyim"}, {"prompt": "Akıl akıldan üstündür", "correct": "Bir kişinin düşünemediğini başka biri daha iyi düşünebilir", "category": "deyim"}, {"prompt": "Bir elin nesi var iki elin sesi var", "correct": "İş birliği ve dayanışma ile başarıya daha kolay ulaşılır", "category": "deyim"}, {"prompt": "Dimyat'a pirince giderken evdeki bulgurdan olmak", "correct": "Daha iyisini elde etmek isterken eldekini de kaybetmek", "category": "deyim"}, {"prompt": "Kendi düşen ağlamaz", "correct": "Kendi hatası yüzünden zarara uğrayan kimse yakınmamalıdır", "category": "deyim"}]};
+
+    const ACHIEVEMENTS_DEF = [
+      { id: "kelime_merakli", icon: "🎓", name: "Kelime Meraklısı", desc: "Toplam 10 doğru cevap", check: (s, st) => st.total_correct >= 10 },
+      { id: "kelime_avci", icon: "🎯", name: "Kelime Avcısı", desc: "Toplam 50 doğru cevap", check: (s, st) => st.total_correct >= 50 },
+      { id: "sozluk_usta", icon: "📚", name: "Sözlük Ustası", desc: "Toplam 100 doğru cevap", check: (s, st) => st.total_correct >= 100 },
+      { id: "turkce_uzman", icon: "🌟", name: "Türkçe Uzmanı", desc: "Toplam 500 doğru cevap", check: (s, st) => st.total_correct >= 500 },
+      { id: "hizli_dusunen", icon: "⚡", name: "Hızlı Düşünen", desc: "Süre bitmeden 10 doğru cevap", check: (s) => s.timed_correct >= 10 },
+      { id: "kusursuz_yarisma", icon: "💎", name: "Kusursuz Yarışmacı", desc: "Hiç yanlış ve boş olmadan bitir", check: (s) => s.wrong === 0 && s.skipped === 0 && s.correct > 0 },
+      { id: "seri_usta", icon: "🔥", name: "Seri Ustası", desc: "Arka arkaya 10 doğru cevap", check: (s) => s.longest_streak >= 10 }
+    ];
+
+    const MODE_META = {
+      anlam: ["🎯 Kelimenin Anlamı", "Zorlu kelimelerin TDK sözlüğündeki doğru anlamını seçin."],
+      yazim: ["✍️ Doğru Yazılış", "Verilen anlama karşılık gelen kelimenin doğru yazılışını bulun."],
+      bitisik: ["🔀 Bitişik mi Ayrı mı?", "Birçok mu bir çok mu? TDK Yazım Kılavuzu'na göre doğru yazımı seçin."],
+      karsilik: ["🇹🇷 Türkçe Karşılık", "Yabancı kökenli kelimelerin TDK Türkçe karşılığını seçin."],
+      es_zit: ["🔄 Eş / Zıt Anlam", "Verilen kelimenin eş veya zıt anlamlısını bulun."],
+      deyim: ["💬 Deyim & Atasözü", "Türkçe deyim ve atasözlerinin doğru anlamını seçin."],
+      karisik: ["🎲 Karışık Mod", "Tüm soru türlerinden karışık yarışma oynayın."],
+      maraton: ["🔥 Maraton (Tek Hak)", "Yanlış yapana kadar kesintisiz rekor koşusu!"],
+      yanlis_tekrar: ["🔁 Yanlış Defterim", "Yanlış yaptığınız kelimeleri tekrar edip defterden temizleyin."]
+    };
+
+    const STORAGE_KEY = "sozluk_ustasi_mobil_v1";
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        settings: { theme: "dark", sound: true, questionTime: 10, playerName: "Oyuncu" },
+        stats: { total_games: 0, total_questions: 0, total_correct: 0, total_wrong: 0, highest_score: 0, highest_accuracy: 0, longest_streak: 0 },
+        history: [],
+        achievements: {},
+        wrongWords: []
+      };
+    }
+    let STORE = loadStore();
+    function saveStore() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE)); } catch (e) {}
+    }
+
+    // Web Audio ses efektleri
+    let audioCtx = null;
+    function playTone(type) {
+      if (!STORE.settings.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = type === "correct" ? [523, 659] : type === "bonus" ? [523, 659, 784] : type === "ach" ? [523, 659, 784, 1046] : [260, 195];
+        let t = audioCtx.currentTime;
+        notes.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.12, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.12);
+          t += 0.08;
+        });
+      } catch (e) {}
+    }
+
+    function speakText(txt) {
+      if (!txt) return;
+      if (window.AndroidTTS && typeof window.AndroidTTS.speak === "function") {
+        try { window.AndroidTTS.speak(txt); return; } catch (e) {}
+      }
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "tr-TR";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function genMisspellings(word) {
+      const swaps = [["â","a"],["î","i"],["û","u"],["ş","s"],["ç","c"],["ğ","g"],["ı","i"],["i","ı"],["ö","o"],["ü","u"],["t","d"],["p","b"]];
+      const out = [];
+      const seen = new Set([word]);
+      const add = (c) => { if (c && !seen.has(c)) { seen.add(c); out.push(c); } };
+      for (let i = 0; i < word.length - 1; i++) {
+        if (word[i] === word[i + 1]) add(word.slice(0, i) + word.slice(i + 1));
+      }
+      for (let i = 1; i < word.length - 1; i++) {
+        if ("klmnrstz".includes(word[i]) && word[i] !== word[i - 1]) add(word.slice(0, i) + word[i] + word.slice(i));
+      }
+      for (const [s, d] of swaps) {
+        const pos = word.indexOf(s, word.length > 4 ? 1 : 0);
+        if (pos !== -1) add(word.slice(0, pos) + d + word.slice(pos + s.length));
+      }
+      while (out.length < 3) add(word + (out.length === 0 ? "k" : out.length === 1 ? "t" : "l"));
+      return out.slice(0, 3);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3800);
+    }
+
+    function showPage(name) {
+      clearInterval(quizTimer);
+      clearTimeout(nextTimer);
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("page-" + name).classList.remove("hidden");
+      if (name === "learning") initLearning();
+      if (name === "stats") renderStats();
+      if (name === "ach") renderAchievements();
+      if (name === "settings") renderSettings();
+      if (name === "home") renderHomeCounts();
+    }
+
+    function renderHome() {
+      const cards = [
+        ["🎯", "Kelimenin Anlamı", "Zorlu kelimelerin TDK anlamını bulun.", () => openSetup("anlam")],
+        ["✍️", "Doğru Yazılış", "TDK imla kurallarına göre yazımı seçin.", () => openSetup("yazim")],
+        ["🔀", "Bitişik mi Ayrı mı?", "Birçok mu bir çok mu? Doğru yazımı seçin.", () => openSetup("bitisik")],
+        ["🇹🇷", "Türkçe Karşılık", "Yabancı kelimelerin Türkçe karşılığını bulun.", () => openSetup("karsilik")],
+        ["🔄", "Eş / Zıt Anlam", "Eş ve zıt anlamlı kelimeleri eşleştirin.", () => openSetup("es_zit")],
+        ["💬", "Deyim & Atasözü", "Deyim ve atasözlerinin anlamını bilin.", () => openSetup("deyim")],
+        ["🎲", "Karışık Mod", "Tüm soru türlerinden karma yarışma.", () => openSetup("karisik")],
+        ["🔥", "Maraton (Tek Hak)", "Yanlış yapana kadar kesintisiz rekor!", () => startQuiz("maraton", 80)],
+        ["🔁", "Yanlış Defterim", "Hatalı kelimelerinizi tekrar edin.", () => openSetup("yanlis_tekrar")],
+        ["📖", "Öğrenme Modu", "Süresiz kelime ve telaffuz inceleme.", () => showPage("learning")],
+        ["📊", "İstatistikler", "Grafikler, geçmiş ve liderlik tablosu.", () => showPage("stats")],
+        ["🏆", "Başarılar", "Rozetler ve hedefler.", () => showPage("ach")],
+        ["⚙️", "Ayarlar", "Tema, ses, süre ve oyuncu adı.", () => showPage("settings")]
+      ];
+      const container = document.getElementById("home-cards");
+      container.innerHTML = "";
+      cards.forEach(([ico, ttl, dsc, fn]) => {
+        const div = document.createElement("div");
+        div.className = "menu-card";
+        div.innerHTML = `<div class="ico">${ico}</div><div class="ttl">${ttl}</div><div class="dsc">${dsc}</div>`;
+        div.onclick = fn;
+        container.appendChild(div);
+      });
+      renderHomeCounts();
+    }
+
+    function renderHomeCounts() {
+      document.getElementById("home-word-count").textContent =
+        `${DATA.words.length} kelime • ${DATA.bitisik.length} bitişik/ayrı`;
+    }
+
+    // SETUP
+    let setupMode = "anlam";
+    let setupCount = null;
+    function openSetup(mode) {
+      setupMode = mode;
+      setupCount = null;
+      const [title, desc] = MODE_META[mode];
+      document.getElementById("setup-title").textContent = title;
+      document.getElementById("setup-desc").textContent = desc;
+      const avail = mode === "bitisik" ? DATA.bitisik.length
+        : mode === "yanlis_tekrar" ? STORE.wrongWords.length
+        : (mode === "karsilik" || mode === "es_zit" || mode === "deyim") ? DATA[mode].length
+        : mode === "karisik" ? DATA.words.length + DATA.bitisik.length + DATA.karsilik.length
+        : DATA.words.length;
+      document.getElementById("setup-avail").textContent =
+        mode === "yanlis_tekrar" && avail === 0
+          ? "Yanlış defteriniz şu an boş! Yarışmalarda yanlış yaptığınız kelimeler burada toplanır."
+          : `Havuzda ${avail} adet soru mevcut.`;
+      const row = document.getElementById("count-buttons");
+      row.innerHTML = "";
+      [10, 15, 20, 30].forEach(n => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = `${n} Soru`;
+        b.onclick = () => {
+          setupCount = n;
+          row.querySelectorAll(".btn").forEach(x => x.classList.remove("btn-accent"));
+          b.classList.add("btn-accent");
+          document.getElementById("btn-start-quiz").disabled = false;
+        };
+        row.appendChild(b);
+      });
+      document.getElementById("btn-start-quiz").disabled = true;
+      showPage("setup");
+    }
+    function startSelectedQuiz() {
+      if (setupCount) startQuiz(setupMode, setupCount);
+    }
+
+    // QUIZ ENGINE
+    let quizState = null;
+    let quizTimer = null;
+    let nextTimer = null;
+
+    function buildWordQ(w, qm) {
+      if (qm === "yazim") {
+        let wrongs = (w.wrong_spellings || []).filter(x => x && x !== w.word);
+        if (wrongs.length < 3) wrongs = wrongs.concat(genMisspellings(w.word)).slice(0, 3);
+        const opts = shuffle([w.word, ...wrongs.slice(0, 3)]);
+        return {
+          qm: "yazim", hint: "Aşağıdakilerden hangisinin yazılışı doğrudur?",
+          prompt: w.meaning, word: w.word, speak: w.word,
+          meta: [w.word_type, w.origin].filter(Boolean).join(" • "),
+          options: opts, correctIdx: opts.indexOf(w.word), correctText: w.word,
+          origin: w.origin || "Belirtilmemiş", word_type: w.word_type || "Sözcük", raw: w
+        };
+      }
+      const isInf = w.meaning.trim().toLowerCase().endsWith("mak") || w.meaning.trim().toLowerCase().endsWith("mek");
+      const same = DATA.words.filter(x => x.word !== w.word && ((x.meaning.trim().toLowerCase().endsWith("mak") || x.meaning.trim().toLowerCase().endsWith("mek")) === isInf));
+      const pool = shuffle(same.length >= 6 ? same : DATA.words.filter(x => x.word !== w.word)).slice(0, 3).map(x => x.meaning);
+      const opts = shuffle([w.meaning, ...pool]);
+      return {
+        qm: "anlam", hint: "Bu kelimenin TDK sözlüğündeki doğru anlamı hangisidir?",
+        prompt: w.word, word: w.word, speak: w.word,
+        meta: [w.word_type, w.origin].filter(Boolean).join(" • "),
+        options: opts, correctIdx: opts.indexOf(w.meaning), correctText: w.meaning,
+        origin: w.origin || "Belirtilmemiş", word_type: w.word_type || "Sözcük", raw: w
+      };
+    }
+
+    function buildBitisikQ(p) {
+      const opts = shuffle([p.correct, p.wrong]);
+      return {
+        qm: "bitisik", hint: "Hangisinin yazılışı TDK Yazım Kılavuzu'na göre doğrudur?",
+        prompt: p.meaning, word: p.correct, speak: p.correct,
+        meta: "TDK Bitişik / Ayrı Yazım",
+        options: opts, correctIdx: opts.indexOf(p.correct), correctText: p.correct,
+        origin: "Bitişik / Ayrı", word_type: "Yazım Kuralı"
+      };
+    }
+
+    function buildExtraQ(it, all) {
+      const wrongs = shuffle(all.filter(x => x.correct !== it.correct).map(x => x.correct)).slice(0, 3);
+      const opts = shuffle([it.correct, ...wrongs]);
+      const hints = {
+        karsilik: "Bu yabancı kökenli kelimenin TDK Türkçe karşılığı hangisidir?",
+        es_zit: "İstenen eş veya zıt anlamlı kelime hangisidir?",
+        deyim: "Bu deyim / atasözünün doğru anlamı hangisidir?"
+      };
+      return {
+        qm: it.category, hint: hints[it.category],
+        prompt: it.prompt, word: it.prompt, speak: it.prompt.split("(")[0].trim(),
+        meta: "TDK Söz Varlığı",
+        options: opts, correctIdx: opts.indexOf(it.correct), correctText: it.correct,
+        origin: "TDK", word_type: "Söz Varlığı"
+      };
+    }
+
+    function startQuiz(mode, count) {
+      let questions = [];
+      if (mode === "bitisik") {
+        questions = shuffle(DATA.bitisik).slice(0, count).map(buildBitisikQ);
+      } else if (mode === "karsilik" || mode === "es_zit" || mode === "deyim") {
+        const all = DATA[mode];
+        questions = shuffle(all).slice(0, count).map(it => buildExtraQ(it, all));
+      } else if (mode === "yanlis_tekrar") {
+        if (!STORE.wrongWords.length) { alert("Yanlış defteriniz henüz boş!"); return; }
+        questions = shuffle(STORE.wrongWords).slice(0, count).map(w => buildWordQ(w, "anlam"));
+      } else if (mode === "karisik" || mode === "maraton") {
+        const ws = shuffle(DATA.words).slice(0, 40).map((w, i) => buildWordQ(w, i % 2 === 0 ? "anlam" : "yazim"));
+        const bs = shuffle(DATA.bitisik).slice(0, 15).map(buildBitisikQ);
+        const ks = shuffle(DATA.karsilik).slice(0, 10).map(it => buildExtraQ(it, DATA.karsilik));
+        const es = shuffle(DATA.es_zit).slice(0, 10).map(it => buildExtraQ(it, DATA.es_zit));
+        const ds = shuffle(DATA.deyim).slice(0, 10).map(it => buildExtraQ(it, DATA.deyim));
+        questions = shuffle([...ws, ...bs, ...ks, ...es, ...ds]).slice(0, mode === "maraton" ? 80 : count);
+      } else {
+        questions = shuffle(DATA.words).slice(0, count).map(w => buildWordQ(w, mode));
+      }
+
+      quizState = {
+        mode, questions, index: 0, score: 0, correct: 0, wrong: 0, skipped: 0,
+        streak: 0, longestStreak: 0, timedCorrect: 0, awarded: new Set(),
+        joker50: false, jokerHint: false, answered: false,
+        timeLeft: STORE.settings.questionTime || 10,
+        maxTime: STORE.settings.questionTime || 10,
+        log: []
+      };
+      document.getElementById("quiz-mode-badge").textContent = MODE_META[mode][0];
+      showPage("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = quizState.questions[quizState.index];
+      if (!q) { finishQuiz(); return; }
+      quizState.answered = false;
+      quizState.timeLeft = quizState.maxTime;
+
+      document.getElementById("quiz-progress").textContent =
+        quizState.mode === "maraton" ? `Soru #${quizState.index + 1}` : `${quizState.index + 1} / ${quizState.questions.length}`;
+      document.getElementById("quiz-score").textContent = `Puan: ${quizState.score}`;
+      document.getElementById("quiz-streak").textContent = `🔥 ${quizState.streak}`;
+      document.getElementById("quiz-hint-text").textContent = q.hint;
+      const pEl = document.getElementById("quiz-prompt");
+      pEl.textContent = q.prompt;
+      pEl.style.fontSize = q.prompt.length > 26 ? "18px" : q.prompt.length > 16 ? "22px" : "26px";
+      document.getElementById("quiz-meta").textContent = q.meta;
+      document.getElementById("quiz-feedback").textContent = "";
+
+      document.getElementById("btn-skip").disabled = quizState.mode === "maraton";
+      document.getElementById("btn-joker-50").disabled = quizState.joker50 || q.options.length < 4;
+      document.getElementById("btn-joker-hint").disabled = quizState.jokerHint;
+
+      const optWrap = document.getElementById("quiz-options");
+      optWrap.innerHTML = "";
+      ["A", "B", "C", "D"].slice(0, q.options.length).forEach((pfx, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="pfx">${pfx}</span><span>${q.options[idx]}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optWrap.appendChild(btn);
+      });
+
+      updateTimerUI();
+      clearInterval(quizTimer);
+      quizTimer = setInterval(() => {
+        quizState.timeLeft -= 1;
+        updateTimerUI();
+        if (quizState.timeLeft <= 0) {
+          clearInterval(quizTimer);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const pct = Math.max(0, (quizState.timeLeft / quizState.maxTime) * 100);
+      const fill = document.getElementById("timer-fill");
+      fill.style.width = pct + "%";
+      fill.style.backgroundColor = pct > 50 ? "var(--success)" : pct > 25 ? "var(--warning)" : "var(--error)";
+      document.getElementById("timer-label").textContent = `${Math.max(0, quizState.timeLeft)} sn`;
+    }
+
+    function selectOption(idx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      clearInterval(quizTimer);
+
+      const q = quizState.questions[quizState.index];
+      const isOk = idx === q.correctIdx;
+      const btns = document.querySelectorAll("#quiz-options .opt-btn");
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correctIdx) b.classList.add("correct");
+        else if (i === idx && !isOk) b.classList.add("wrong");
+        else b.classList.add("faded");
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      let marathonEnd = false;
+      if (isOk) {
+        quizState.correct++;
+        quizState.streak++;
+        quizState.longestStreak = Math.max(quizState.longestStreak, quizState.streak);
+        if (quizState.timeLeft > 0) quizState.timedCorrect++;
+        let bonus = 0;
+        let bonusMsg = "";
+        for (const [th, pts, msg] of [[10,10,"10 Seri +10!"],[5,5,"5 Seri +5!"],[3,2,"3 Seri +2!"]]) {
+          if (quizState.streak >= th && !quizState.awarded.has(th)) {
+            quizState.awarded.add(th); bonus = pts; bonusMsg = msg; break;
+          }
+        }
+        quizState.score += 1 + bonus;
+        fb.style.color = bonus ? "var(--warning)" : "var(--success)";
+        fb.textContent = bonus ? `🔥 Doğru! ${bonusMsg}` : "✅ Doğru! (+1 puan)";
+        playTone(bonus ? "bonus" : "correct");
+        if (quizState.mode === "yanlis_tekrar") {
+          STORE.wrongWords = STORE.wrongWords.filter(x => x.word !== q.word);
+          saveStore();
+        }
+      } else {
+        quizState.wrong++;
+        quizState.streak = 0;
+        quizState.awarded.clear();
+        fb.style.color = "var(--error)";
+        fb.textContent = "❌ Yanlış! Seri sıfırlandı.";
+        playTone("wrong");
+        if (q.raw && !STORE.wrongWords.some(x => x.word === q.raw.word)) {
+          STORE.wrongWords.push(q.raw);
+          saveStore();
+        }
+        if (quizState.mode === "maraton") marathonEnd = true;
+      }
+
+      quizState.log.push({ word: q.word, correctText: q.correctText, givenText: q.options[idx], outcome: isOk ? "correct" : "wrong" });
+      document.getElementById("quiz-score").textContent = `Puan: ${quizState.score}`;
+      document.getElementById("quiz-streak").textContent = `🔥 ${quizState.streak}`;
+
+      nextTimer = setTimeout(() => {
+        if (marathonEnd || quizState.index + 1 >= quizState.questions.length) finishQuiz();
+        else { quizState.index++; renderQuestion(); }
+      }, 1100);
+    }
+
+    function handleTimeout() {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const q = quizState.questions[quizState.index];
+      document.querySelectorAll("#quiz-options .opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        b.classList.add(i === q.correctIdx ? "correct" : "faded");
+      });
+      quizState.wrong++;
+      quizState.streak = 0;
+      quizState.awarded.clear();
+      if (q.raw && !STORE.wrongWords.some(x => x.word === q.raw.word)) {
+        STORE.wrongWords.push(q.raw);
+        saveStore();
+      }
+      const fb = document.getElementById("quiz-feedback");
+      fb.style.color = "var(--error)";
+      fb.textContent = "⏰ Süre doldu! Yanlış sayıldı.";
+      playTone("wrong");
+      quizState.log.push({ word: q.word, correctText: q.correctText, givenText: "Süre doldu", outcome: "wrong" });
+      nextTimer = setTimeout(() => {
+        if (quizState.mode === "maraton" || quizState.index + 1 >= quizState.questions.length) finishQuiz();
+        else { quizState.index++; renderQuestion(); }
+      }, 1200);
+    }
+
+    function skipQuestion() {
+      if (quizState.answered || quizState.mode === "maraton") return;
+      quizState.answered = true;
+      clearInterval(quizTimer);
+      const q = quizState.questions[quizState.index];
+      document.querySelectorAll("#quiz-options .opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        b.classList.add(i === q.correctIdx ? "correct" : "faded");
+      });
+      quizState.skipped++;
+      quizState.streak = 0;
+      quizState.awarded.clear();
+      quizState.log.push({ word: q.word, correctText: q.correctText, givenText: "Boş", outcome: "skipped" });
+      nextTimer = setTimeout(() => {
+        if (quizState.index + 1 >= quizState.questions.length) finishQuiz();
+        else { quizState.index++; renderQuestion(); }
+      }, 900);
+    }
+
+    function speakCurrent() {
+      if (quizState && quizState.questions[quizState.index]) speakText(quizState.questions[quizState.index].speak);
+    }
+    function useJoker50() {
+      if (quizState.answered || quizState.joker50) return;
+      const q = quizState.questions[quizState.index];
+      if (q.options.length < 4) return;
+      quizState.joker50 = true;
+      document.getElementById("btn-joker-50").disabled = true;
+      const btns = Array.from(document.querySelectorAll("#quiz-options .opt-btn"));
+      const wrongs = shuffle([0,1,2,3].filter(i => i !== q.correctIdx)).slice(0, 2);
+      wrongs.forEach(i => { btns[i].disabled = true; btns[i].classList.add("faded"); });
+    }
+    function useJokerHint() {
+      if (quizState.answered || quizState.jokerHint) return;
+      const q = quizState.questions[quizState.index];
+      quizState.jokerHint = true;
+      document.getElementById("btn-joker-hint").disabled = true;
+      const fb = document.getElementById("quiz-feedback");
+      fb.style.color = "var(--sec-accent)";
+      fb.textContent = `🔍 Tür: ${q.word_type}, Köken: ${q.origin}, İlk harf: '${q.correctText.slice(0,1)}...'`;
+    }
+    function quitQuiz() { showPage("home"); }
+
+    let lastQuizParams = null;
+    function finishQuiz() {
+      clearInterval(quizTimer);
+      clearTimeout(nextTimer);
+      const total = quizState.log.length;
+      const acc = total > 0 ? Math.round((quizState.correct / total) * 1000) / 10 : 0;
+      lastQuizParams = { mode: quizState.mode, count: quizState.questions.length };
+
+      // Save stats
+      STORE.stats.total_games++;
+      STORE.stats.total_questions += total;
+      STORE.stats.total_correct += quizState.correct;
+      STORE.stats.total_wrong += quizState.wrong;
+      STORE.stats.highest_score = Math.max(STORE.stats.highest_score, quizState.score);
+      STORE.stats.highest_accuracy = Math.max(STORE.stats.highest_accuracy, acc);
+      STORE.stats.longest_streak = Math.max(STORE.stats.longest_streak, quizState.longestStreak);
+
+      STORE.history.unshift({
+        date: new Date().toLocaleDateString("tr-TR"),
+        player: STORE.settings.playerName || "Oyuncu",
+        mode: quizState.mode,
+        total, correct: quizState.correct, wrong: quizState.wrong,
+        score: quizState.score, acc, streak: quizState.longestStreak
+      });
+      STORE.history = STORE.history.slice(0, 80);
+
+      // Achievements
+      const sessSummary = {
+        correct: quizState.correct, wrong: quizState.wrong, skipped: quizState.skipped,
+        longest_streak: quizState.longestStreak, timed_correct: quizState.timedCorrect
+      };
+      const newly = [];
+      ACHIEVEMENTS_DEF.forEach(a => {
+        if (!STORE.achievements[a.id] && a.check(sessSummary, STORE.stats)) {
+          STORE.achievements[a.id] = new Date().toLocaleDateString("tr-TR");
+          newly.push(a.name);
+        }
+      });
+      saveStore();
+
+      if (newly.length) {
+        playTone("ach");
+        showToast("🏆 Yeni Başarı: " + newly.join(" • "));
+      }
+
+      // Render Result
+      document.getElementById("res-title").textContent = acc >= 80 ? "🏆 Harika Performans!" : acc >= 50 ? "👍 Güzel Çalışma!" : "📚 Tekrar Zamanı!";
+      document.getElementById("res-meta").textContent = `${MODE_META[quizState.mode][0]} • Oyuncu: ${STORE.settings.playerName || "Oyuncu"}`;
+      const cards = [
+        ["Toplam", total], ["Doğru", quizState.correct], ["Yanlış", quizState.wrong],
+        ["Puan", quizState.score], ["Başarı", `%${acc}`], ["En Uzun Seri", quizState.longestStreak]
+      ];
+      document.getElementById("res-cards").innerHTML = cards.map(([l, v]) => `<div class="stat-box"><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join("");
+
+      const oks = quizState.log.filter(x => x.outcome === "correct");
+      const errs = quizState.log.filter(x => x.outcome !== "correct");
+      document.getElementById("res-list-ok").innerHTML = oks.length
+        ? oks.map(x => `<div class="list-item ok"><b>✅ ${x.word}</b><br/><small>${x.correctText}</small></div>`).join("")
+        : "<div style='color:var(--text-sec);text-align:center;'>Doğru cevaplanan soru yok.</div>";
+      document.getElementById("res-list-err").innerHTML = errs.length
+        ? errs.map(x => `<div class="list-item err"><b>❌ ${x.word}</b><br/><small>Cevabınız: ${x.givenText} → Doğru: ${x.correctText}</small></div>`).join("")
+        : "<div style='color:var(--text-sec);text-align:center;'>Hiç yanlış veya boşunuz yok!</div>";
+
+      switchResTab("ok");
+      showPage("result");
+    }
+    function replayQuiz() { if (lastQuizParams) startQuiz(lastQuizParams.mode, lastQuizParams.count); }
+    function switchResTab(tab) {
+      document.getElementById("tab-res-ok").classList.toggle("active", tab === "ok");
+      document.getElementById("tab-res-err").classList.toggle("active", tab === "err");
+      document.getElementById("res-list-ok").classList.toggle("hidden", tab !== "ok");
+      document.getElementById("res-list-err").classList.toggle("hidden", tab !== "err");
+    }
+
+    // LEARNING
+    let learnWords = [];
+    let learnIdx = 0;
+    function initLearning() {
+      learnWords = shuffle(DATA.words);
+      learnIdx = 0;
+      renderLearn();
+    }
+    function renderLearn() {
+      const w = learnWords[learnIdx];
+      document.getElementById("learn-counter").textContent = `${learnIdx + 1} / ${learnWords.length}`;
+      document.getElementById("learn-word").textContent = w.word;
+      document.getElementById("learn-meta").textContent = `Tür: ${w.word_type || "—"} • Köken: ${w.origin || "—"}`;
+      document.getElementById("learn-meaning").textContent = w.meaning;
+      document.getElementById("learn-example-wrap").textContent = w.example || "Örnek cümle bulunmuyor.";
+      document.getElementById("btn-learn-prev").disabled = learnIdx <= 0;
+      document.getElementById("btn-learn-next").disabled = learnIdx >= learnWords.length - 1;
+    }
+    function prevLearn() { if (learnIdx > 0) { learnIdx--; renderLearn(); } }
+    function nextLearn() { if (learnIdx < learnWords.length - 1) { learnIdx++; renderLearn(); } }
+    function shuffleLearn() { initLearning(); }
+    function speakLearn() { if (learnWords[learnIdx]) speakText(learnWords[learnIdx].word); }
+
+    // STATS & LEADERBOARD
+    function renderStats() {
+      const st = STORE.stats;
+      const avg = st.total_questions > 0 ? Math.round((st.total_correct / st.total_questions) * 1000) / 10 : 0;
+      const box = [
+        ["Oyun", st.total_games], ["Soru", st.total_questions], ["Doğru", st.total_correct],
+        ["En Yüksek Puan", st.highest_score], ["Ortalama", `%${avg}`], ["En Uzun Seri", st.longest_streak]
+      ];
+      document.getElementById("stats-summary").innerHTML = box.map(([l,v]) => `<div class="stat-box"><div class="val">${v}</div><div class="lbl">${l}</div></div>`).join("");
+
+      // Mode breakdown bars
+      const byMode = {};
+      STORE.history.forEach(h => {
+        if (!byMode[h.mode]) byMode[h.mode] = { q: 0, c: 0, g: 0 };
+        byMode[h.mode].q += h.total; byMode[h.mode].c += h.correct; byMode[h.mode].g++;
+      });
+      const modeHtml = Object.keys(byMode).length ? Object.entries(byMode).map(([m, d]) => {
+        const pct = d.q > 0 ? Math.round((d.c / d.q) * 1000) / 10 : 0;
+        const lbl = MODE_META[m] ? MODE_META[m][0] : m;
+        return `<div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;"><span>${lbl} (${d.g} oyun)</span><span>%${pct}</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;background:var(--accent);"></div></div></div>`;
+      }).join("") : "<div style='color:var(--text-sec);text-align:center;'>Henüz yarışma verisi yok.</div>";
+      document.getElementById("st-panel-chart").innerHTML = modeHtml;
+
+      document.getElementById("st-panel-hist").innerHTML = STORE.history.length
+        ? `<table><tr><th>Tarih</th><th>Oyuncu</th><th>Mod</th><th>Doğru</th><th>Puan</th><th>%</th></tr>` +
+          STORE.history.slice(0, 30).map(h => `<tr><td>${h.date}</td><td>${h.player}</td><td>${MODE_META[h.mode] ? MODE_META[h.mode][0] : h.mode}</td><td>${h.correct}/${h.total}</td><td>${h.score}</td><td>%${h.acc}</td></tr>`).join("") + `</table>`
+        : "<div style='color:var(--text-sec);text-align:center;'>Geçmiş boş.</div>";
+
+      // Leaderboard
+      const board = {};
+      STORE.history.forEach(h => {
+        const p = h.player || "Oyuncu";
+        if (!board[p]) board[p] = { player: p, best: 0, acc: 0, streak: 0, games: 0 };
+        board[p].games++;
+        board[p].best = Math.max(board[p].best, h.score);
+        board[p].acc = Math.max(board[p].acc, h.acc);
+        board[p].streak = Math.max(board[p].streak, h.streak);
+      });
+      const sorted = Object.values(board).sort((a, b) => b.best - a.best || b.acc - a.acc);
+      document.getElementById("st-panel-lead").innerHTML = sorted.length
+        ? `<table><tr><th>Sıra</th><th>Oyuncu</th><th>En İyi Puan</th><th>En İyi %</th><th>Seri</th><th>Oyun</th></tr>` +
+          sorted.map((r, i) => `<tr><td>${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td><b>${r.player}</b></td><td>${r.best}</td><td>%${r.acc}</td><td>${r.streak}</td><td>${r.games}</td></tr>`).join("") + `</table>`
+        : "<div style='color:var(--text-sec);text-align:center;'>Liderlik tablosu için yarışma tamamlayın.</div>";
+    }
+    function switchStatsTab(t) {
+      ["chart","hist","lead"].forEach(k => {
+        document.getElementById("st-tab-" + k).classList.toggle("active", k === t);
+        document.getElementById("st-panel-" + k).classList.toggle("hidden", k !== t);
+      });
+    }
+    function resetAllStats() {
+      if (!confirm("Tüm istatistikler, geçmiş ve başarılar silinecek. Emin misiniz?")) return;
+      STORE.stats = { total_games: 0, total_questions: 0, total_correct: 0, total_wrong: 0, highest_score: 0, highest_accuracy: 0, longest_streak: 0 };
+      STORE.history = [];
+      STORE.achievements = {};
+      STORE.wrongWords = [];
+      saveStore();
+      renderStats();
+    }
+
+    // ACHIEVEMENTS
+    function renderAchievements() {
+      const earnedCount = Object.keys(STORE.achievements).length;
+      document.getElementById("ach-count").textContent = `${earnedCount} / ${ACHIEVEMENTS_DEF.length}`;
+      document.getElementById("ach-list").innerHTML = ACHIEVEMENTS_DEF.map(a => {
+        const dt = STORE.achievements[a.id];
+        return `<div class="card" style="text-align:center;border-color:${dt ? "var(--warning)" : "var(--border)"};opacity:${dt ? 1 : 0.65};">
+          <div style="font-size:28px;">${dt ? a.icon : "🔒"}</div>
+          <div style="font-weight:700;margin:4px 0;">${a.name}</div>
+          <div style="font-size:12px;color:var(--text-sec);">${a.desc}</div>
+          <div style="font-size:11px;margin-top:6px;color:${dt ? "var(--success)" : "var(--text-sec)"};">${dt ? "✅ " + dt : "Kilitli"}</div>
+        </div>`;
+      }).join("");
+    }
+
+    // SETTINGS
+    function applyTheme(t) {
+      document.body.classList.toggle("light", t === "light");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = t === "light" ? "#f3f6fb" : "#141824";
+    }
+    function setTheme(t) {
+      STORE.settings.theme = t;
+      saveStore();
+      applyTheme(t);
+      renderSettings();
+    }
+    function renderSettings() {
+      document.getElementById("set-player").value = STORE.settings.playerName || "Oyuncu";
+      document.getElementById("set-time").value = STORE.settings.questionTime || 10;
+      document.getElementById("set-sound").checked = !!STORE.settings.sound;
+      document.getElementById("btn-theme-dark").classList.toggle("btn-accent", STORE.settings.theme !== "light");
+      document.getElementById("btn-theme-light").classList.toggle("btn-accent", STORE.settings.theme === "light");
+    }
+    function saveSettingsFromUI() {
+      STORE.settings.playerName = document.getElementById("set-player").value.trim() || "Oyuncu";
+      const tm = parseInt(document.getElementById("set-time").value, 10);
+      STORE.settings.questionTime = isNaN(tm) ? 10 : Math.min(30, Math.max(5, tm));
+      STORE.settings.sound = document.getElementById("set-sound").checked;
+      saveStore();
+    }
+
+    applyTheme(STORE.settings.theme);
+    renderHome();
+  </script>
+</body>
+</html>
